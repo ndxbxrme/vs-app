@@ -18,6 +18,29 @@
               <label class="label">{{ mml('contractor-email-label') }}</label>
               <input type="email" name="email" ng-model="contractor.item.email" placeholder="{{ mml('contractor-email-placeholder') }}" title="{{ mml('contractor-email-label') }}" ng-disabled="disabled"/>
             </div>
+            <div ng-class="{warning: submitted &amp;&amp; myForm.whatsapp.$invalid}" class="form-item c-input">
+              <label class="label">Whatsapp Group</label>
+              <input type="text" name="whatsapp" ng-model="contractor.item.whatsapp" placeholder="Whatsapp Group" title="Whatsapp Group" ng-disabled="disabled"/>
+            </div>
+            <div ng-class="{warning: submitted &amp;&amp; myForm.maxIssues.$invalid}" class="form-item c-input">
+              <label class="label">Maximum Issues Allowed</label>
+              <input type="number" name="maxIssues" ng-model="contractor.maxIssues.email" placeholder="Maximum Issues Allowed" title="Maximum Issues Allowed" ng-disabled="disabled"/>
+            </div>
+          </div>
+          <div class="contractor-trades">
+              <h4>Trades</h4>
+
+              <div class="trade-list">
+                  <label class="trade-option"
+                        ng-repeat="trade in trades | orderBy:'name' track by trade._id">
+
+                      <input type="checkbox"
+                            ng-model="contractor.item.tradeIds[trade._id]">
+
+                      <span>{{ trade.name }}</span>
+
+                  </label>
+              </div>
           </div>
           <div class="controls">
             <input type="submit" value="{{ mml('forms-submit') }}" ng-disabled="disabled || myForm.$pristine" class="button button-alt"/>

@@ -2,7 +2,13 @@
 (function() {
   'use strict';
   angular.module('vs-maintenance-leads').controller('maintenance_leadsContractorCtrl', function($scope, $stateParams) {
-    return $scope.contractor = $scope.single('maintenance_leads:contractors', $stateParams);
+      $scope.selectedTrades = {};
+      $scope.contractor = $scope.single('maintenance_leads:contractors', $stateParams, (contractor) => {
+          /*angular.forEach(contractor.item.tradeIds || [], function (id) {
+              $scope.selectedTrades[id] = true;
+          });*/
+      });
+      $scope.trades = $scope.list('maintenance_leads:trades');
   });
 
 }).call(this);

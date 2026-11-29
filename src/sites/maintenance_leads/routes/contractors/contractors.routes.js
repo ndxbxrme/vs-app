@@ -3,7 +3,7 @@
   'use strict';
   angular.module('vs-maintenance-leads').config(function($stateProvider) {
     return $stateProvider.state('maintenance_leads_contractors', {
-      url: '/maintenance_leads/contractors',
+      url: '/maintenance_leads/contractors/:tradeId',
       template: require("./contractors.html").default,
       controller: 'maintenance_leadsContractorsCtrl',
       data: {

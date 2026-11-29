@@ -1,0 +1,34 @@
+<div class="contractors-route route">
+    <div class="container-xl">
+        <h1>Trade - {{trade.item.name}}</h1>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="form-holder">
+                    <form name="tradeForm" novalidate="novalidate" ng-submit="submit()" ng-hide="worksOrderCreated">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label>Name</label>
+                                <input type="text" name="name" ng-model="trade.item.name" required="required" />
+                                <div class="error" ng-show="submitted &amp;&amp; tradeFprm.name.$invalid">Please enter the name</div>
+                            </div>
+                            <div class="col-sm-6">
+                                <label>Icon</label>
+                                <div class="row">
+                                    <input type="text" name="icon" ng-model="trade.item.icon" required="required" />
+                                    <div class="fa-regular {{trade.item.icon}}"></div>
+                                </div>
+                                <div class="error" ng-show="submitted &amp;&amp; tradeFprm.icon.$invalid">Please enter an icon id</div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="controls">
+                                <input type="submit" value="Submit" />
+                                <button type="button" ng-click="cancel()">Cancel</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
