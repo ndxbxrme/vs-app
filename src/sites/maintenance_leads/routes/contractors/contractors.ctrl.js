@@ -49,8 +49,12 @@
             <form name="myForm" novalidate="novalidate" autocomplete="off" ng-submit="save(myForm)">
               <div class="form-section">
                 <div ng-class="{warning: submitted && myForm.name.$invalid}" class="form-item c-input">
-                  <label class="label">Name</label>
-                  <input type="text" name="name" ng-model="contractor.item.name" placeholder="Contractor Name" title="Name" required/>
+                  <label class="label">Company Name</label>
+                  <input type="text" name="name" ng-model="contractor.item.name" placeholder="Company Name" title="Company Name" required/>
+                </div>
+                <div ng-class="{warning: submitted && myForm.name.$invalid}" class="form-item c-input">
+                  <label class="label">Company Contact</label>
+                  <input type="text" name="contact" ng-model="contractor.item.contact" placeholder="Company Contact" title="Company Contact"/>
                 </div>
                 <div ng-class="{warning: submitted && myForm.phone.$invalid}" class="form-item c-input">
                   <label class="label">Phone</label>
@@ -67,7 +71,7 @@
                 </div>
                 <div ng-class="{warning: submitted &amp;&amp; myForm.maxIssues.$invalid}" class="form-item c-input">
                   <label class="label">Maximum Issues Allowed</label>
-                  <input type="number" name="maxIssues" ng-model="contractor.item.maxIssues.email" placeholder="Maximum Issues Allowed" title="Maximum Issues Allowed" ng-disabled="disabled"/>
+                  <input type="number" name="maxIssues" ng-model="contractor.item.maxIssues" placeholder="Maximum Issues Allowed" title="Maximum Issues Allowed" ng-disabled="disabled"/>
                 </div>
               </div>
               <div class="contractor-trades">
@@ -125,6 +129,7 @@
                     <a ui-sref="maintenance_leads_issue({_id:issue._id})">{{issue.address}}</a>
                     <div class="title">{{issue.title}}</div>
                   </div>
+                  <div><strong>Report</strong> {{issue.date | date:'dd.MM.yyyy'}}</div>
                 </div>
               </div>
             </div>
@@ -163,7 +168,6 @@
 
   angular.module('vs-maintenance-leads').controller('maintenance_leadsContractorIssuesCtrl', function($scope, data, ndxModalInstance) {
     $scope.contractor = data.contractor;
-    
     $scope.cancel = function() {
       return ndxModalInstance.dismiss();
     };
@@ -189,10 +193,13 @@
     $scope.save = function(form) {
       console.log('i want to save');
       $scope.submitted = true;
-      const tradesToDelete = Object.keys($scope.contractor.item.tradeIds).filter(_id => !$scope.contractor.item.tradeIds[_id]);
-      tradesToDelete.forEach(_id => {
-        delete $scope.contractor.item.tradeIds[_id];
-      });
+      if($scope.contractor.item.tradeIds)
+      {
+        const tradesToDelete = Object.keys($scope.contractor.item.tradeIds).filter(_id => !$scope.contractor.item.tradeIds[_id]);
+        tradesToDelete.forEach(_id => {
+          delete $scope.contractor.item.tradeIds[_id];
+        });
+      }
       if (form.$valid) {
         $scope.contractor.save().then(function() {
           alert.log('Contractor saved');

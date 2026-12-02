@@ -37,7 +37,7 @@
     <section class="task-form-fields">
       <label class="task-contractor-field">
         <span>Contractor</span>
-        <select sumoselect="{placeholder:'Contractor', search:true}" ng-model="task.contractor" name="contractors" required="required">
+        <select sumoselect="{placeholder:'Contractor', search:true}" ng-model="task.contractor" name="contractors" ng-change="checkContractorIssues(task.contractor)" required="required">
           <option ng-repeat="contractor in contractors" value="{{contractor._id}}">{{contractor.name}}</option>
         </select>
       </label>
@@ -73,7 +73,7 @@
       </button>
       <div>
         <button type="button" ng-click="cancel()" class="task-cancel">Cancel <i class="fa-light fa-xmark" aria-hidden="true"></i></button>
-        <button type="button" ng-click="saveMLTask()" ng-disabled="saving" class="task-submit">
+        <button type="button" ng-click="saveMLTask()" ng-disabled="saving || submitDisabled" class="task-submit">
           {{saving ? 'Saving...' : 'Save appointment'}} <i class="fa-light" ng-class="saving ? 'fa-spinner fa-spin' : 'fa-check'" aria-hidden="true"></i>
         </button>
       </div>

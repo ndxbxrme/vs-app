@@ -15,15 +15,17 @@
     </div>
   
     <div class="contractors">
-      <div ng-repeat="contractor in filterData =(contractors.items | filter:search | orderBy:sort | limitTo:limit:((page-1) * limit))" class="contractor col-lg-4 col-6">
+      <div ng-repeat="contractor in filterData =(contractors.items | filter:search | orderBy:sort | limitTo:limit:((page-1) * limit))" class="contractor col-lg-4 col-6" ng-style="{'grid-row': auth.isAuthorized(['admin', 'superadmin']) ? 'span 3' : 'span 2'}">
 
-          <div ng-click="openContractorModal(contractor)" ng-class="{empty:!contractor.issues.total}" class="contractor-heading row">
+          <div ng-class="{empty:!contractor.issues.total}" class="contractor-heading row">
             <div class="name col-8">{{ contractor.name }}</div>
             <div class="no-issues col-4">
               <div class="label">Issues</div>
               <div class="number">{{ contractor.issues.total }}</div>
             </div>
           </div>
+          <div class="flex-end" ng-if="auth.isAuthorized([&quot;superadmin&quot;, &quot;admin&quot;])">
+            <button type="button" class="button" ng-click="openContractorModal(contractor)"><i class="fa-light fa-pencil"></i></button></div>
           <div class="controls">
             <button type="button" ng-click="openContractorIssues(contractor)" ng-show="contractor.issues.total" class="button">View List <i class="fa-light fa-duotone fa-eye"></i></button>
             <div ng-hide="contractor.issues.total"></div>

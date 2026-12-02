@@ -14,13 +14,16 @@
       </div>
     </div>
     <div class="contractors row g-5">
-      <div ng-repeat="trade in tradeFilterData = (trades.items | filter:search | orderBy:sort | limitTo:limit:((page-1) * limit))" class="contractor col-lg-4">
-          <div ng-click="openTrade(trade._id)" ng-class="{empty:!trade.contractorIds}" class="contractor-heading row">
+      <div ng-repeat="trade in tradeFilterData = (trades.items | filter:search | orderBy:sort | limitTo:limit:((page-1) * limit))" class="contractor col-lg-4" ng-style="{'grid-row': auth.isAuthorized(['admin', 'superadmin']) ? 'span 3' : 'span 2'}">
+          <div ng-class="{empty:!trade.contractorIds}" class="contractor-heading row">
             <div class="name col-8"><i class="fa-regular {{trade.icon}}"></i> {{ trade.name }}</div>
             <div class="no-issues col-4">
               <div class="label">Contractors</div>
               <div class="number">{{ trade.contractorIds.length }}</div>
             </div>
+          </div>
+          <div class="flex-end" ng-if="auth.isAuthorized([&quot;superadmin&quot;, &quot;admin&quot;])">
+            <button type="button" class="button" ng-click="openTrade(trade._id)"><i class="fa-light fa-pencil"></i></button>
           </div>
           <div class="controls">
             <button type="button" ng-click="openContractors(trade._id)" ng-show="trade.contractorIds.length" class="button">View List <i class="fa-light fa-duotone fa-eye"></i></button>

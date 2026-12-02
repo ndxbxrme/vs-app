@@ -35,6 +35,75 @@
       sort: 'name',
       sortDir: 'ASC'
     });
+
+    $scope.checkContractorIssues = async (contractorId) => {
+      const contractor = $scope.contractors.items.find(contractor => contractor._id===contractorId);
+      $scope.submitDisabled = false;
+      if(contractor) {
+        const response = await $http.post($http.sites['maintenance_leads'].url + '/api/issues/search', {
+          where: {
+            statusName: 'Booked',
+            $or: [
+              {
+                booked: contractor._id
+              },
+              {
+                contractorName: contractor.name
+              }
+            ]
+          }
+        }, $http.sites['maintenance_leads'].config);
+        if(response && response.data && response.data.items) {
+          const issuesCount = response.data.items.length;
+          if(contractor.maxIssues && issuesCount >= contractor.maxIssues) {
+            $scope.submitDisabled = true;
+            $scope.modal({
+              template: require('../../modals/contractor-max-issues/contractor-max-issues.html').default,
+              controller: 'maintenance_leadsIssueDeleteCtrl',
+              size: 'small'
+            }).then(function() {
+              return;
+            }, function(err) {
+              return;
+            });
+          }
+        }
+      }
+    };
+
+    //https://server.vitalspace.co.uk/maintenance-leads/api/issues/search
+    //POST
+    /*
+
+            {
+              where: {
+                statusName: 'Booked',
+                $or: [
+                  {
+                    booked: contractor._id
+                  },
+                  {
+                    contractorName: contractor.name
+                  }
+                ]
+              }
+            }
+      where
+      : 
+      {statusName: "Booked",…}
+      $or
+      : 
+      [{booked: "69dd0d92899fdd0103f95aa2"}, {contractorName: "Thermal Heating Services"}]
+      0
+      : 
+      {booked: "69dd0d92899fdd0103f95aa2"}
+      1
+      : 
+      {contractorName: "Thermal Heating Services"}
+      statusName
+      : 
+      "Booked"
+    */
     
     $scope.submit = function() {
       $scope.submitted = true;

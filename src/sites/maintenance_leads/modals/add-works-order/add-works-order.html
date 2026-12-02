@@ -14,7 +14,7 @@
         </div>
         <div class="col-sm-4">
           <label>Contractor</label>
-          <select sumoselect="{placeholder:'Contractor', search:true}" ng-model="worksOrder.contractor" name="contractor" required="required">
+          <select sumoselect="{placeholder:'Contractor', search:true}" ng-model="worksOrder.contractor" name="contractor" ng-change="checkContractorIssues(worksOrder.contractor)" required="required">
             <option ng-repeat="contractor in contractors.items" value="{{contractor._id}}" ng-hide="contractor.hidden">{{ contractor.name }}</option>
           </select>
           <div class="error" ng-show="submitted && forms.worksOrderForm.contractor.$invalid">Please select a contractor</div>
@@ -79,6 +79,6 @@
 
   <div class="modal-footer">
     <button class="button button-alt" ng-click="cancel()">Cancel</button>
-    <button class="button" ng-click="submit()">{{ data.createIssue ? 'Create Issue' : (data.worksOrder ? 'Update Works Order' : 'Create Works Order') }}</button>
+    <button class="button" ng-click="submit()" ng-disabled="submitDisabled">{{ data.createIssue ? 'Create Issue' : (data.worksOrder ? 'Update Works Order' : 'Create Works Order') }}</button>
   </div>
 </div>

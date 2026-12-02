@@ -37,6 +37,40 @@
         });
       }
     });
+    $scope.checkContractorIssues = async (contractorId) => {
+      const contractor = $scope.contractors.find(contractor => contractor._id===contractorId);
+      $scope.submitDisabled = false;
+      if(contractor) {
+        const response = await $http.post($http.sites['maintenance_leads'].url + '/api/issues/search', {
+          where: {
+            statusName: 'Booked',
+            $or: [
+              {
+                booked: contractor._id
+              },
+              {
+                contractorName: contractor.name
+              }
+            ]
+          }
+        }, $http.sites['maintenance_leads'].config);
+        if(response && response.data && response.data.items) {
+          const issuesCount = response.data.items.length;
+          if(contractor.maxIssues && issuesCount >= contractor.maxIssues) {
+            $scope.submitDisabled = true;
+            $scope.modal({
+              template: require('../../modals/contractor-max-issues/contractor-max-issues.html').default,
+              controller: 'maintenance_leadsIssueDeleteCtrl',
+              size: 'small'
+            }).then(function() {
+              return;
+            }, function(err) {
+              return;
+            });
+          }
+        }
+      }
+    };
     $scope.setDate = function() {
       return $rootScope.$emit('swiper:show', $scope.task.date);
     };
