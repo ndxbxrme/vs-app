@@ -3,6 +3,7 @@ import './sites/main/menu/menu.js';
 import './sites/main/dashboard/dashboard.js';
 import './sites/main/login/login.js';
 import './sites/main/users/users.js';
+import './sites/main/referrals/referrals.js';
 import './sites/main/forgot/forgot.js';
 import './sites/main/profile/profile.js';
 import './sites/main/invited/invited.js';

@@ -1,0 +1,13 @@
+.referrals {
+  h1, h2, p {
+    margin: 0;
+  }
+  .referrals-header {
+    display:flex;
+    justify-content: space-between;
+  }
+  .referrals-title, .referrals-totals, .referrals-total, .referrals-count {
+    display: flex;
+    align-items: center;
+  }
+}
