@@ -4,7 +4,6 @@ angular.module('vs-maintenance-leads').controller('maintenance_leadsTradeCtrl', 
     if(!$query._id) {
         $scope.newTrade = true;
     }
-    console.log('query', $query);
     $scope.originalTrade = {};
     $scope.trade = $scope.single('maintenance_leads:trades', $query, (trade) => {
         $scope.originalTrade = {
