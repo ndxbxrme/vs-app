@@ -113,3 +113,18 @@
     }*/
   }
 }
+
+.referral-modal, body .reveal-modal.fade {
+  h1, h2, p {
+    margin: 0;
+  }
+  .referral-modal-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    i {
+      font-size: 3.6em;
+    }
+  }
+}

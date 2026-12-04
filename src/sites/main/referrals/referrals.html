@@ -30,59 +30,25 @@
     <div class="referrals-type-buttons">
       <h2>Make a referral</h2>
       <div class="referrals-button-grid">
-        <button class="referrals-type">
+        <button class="referrals-type" ng-repeat="referralType in referralTypes.items">
           <div class="referrals-type-button-header">
-            <i class="fa-regular fa-clipboard-check"></i>
-            <h2>&pound;50.00</h2>
+            <i class="fa-regular {{referralType.icon}}"></i>
+            <h2>{{referralType.value | currency : "£" : 2}}</h2>
           </div>
           <div class="referrals-type-button-content">
             <div class="referrals-type-button-text">
-              <h2>Surveyor</h2>
-              <p>Torus</p>
+              <h2>{{referralType.name}}</h2>
+              <p>{{referralType.description}}</p>
             </div>
             <i class="fa-regular fa-plus"></i>
           </div>
-        </button>
-        <button class="referrals-type">
-          <div class="referrals-type-button-header">
-            <i class="fa-regular fa-clipboard-check"></i>
-            <h2>&pound;50.00</h2>
-          </div>
-          <div class="referrals-type-button-content">
-            <div class="referrals-type-button-text">
-              <h2>Surveyor</h2>
-              <p>Torus</p>
-            </div>
-            <i class="fa-regular fa-plus"></i>
-          </div>
-        </button>
-        <button class="referrals-type">
-          <div class="referrals-type-button-header">
-            <i class="fa-regular fa-clipboard-check"></i>
-            <h2>&pound;50.00</h2>
-          </div>
-          <div class="referrals-type-button-content">
-            <div class="referrals-type-button-text">
-              <h2>Surveyor</h2>
-              <p>Torus</p>
-            </div>
-            <i class="fa-regular fa-plus"></i>
-          </div>
-        </button>
-        <button class="referrals-type">
-          <div class="referrals-type-button-header">
-            <i class="fa-regular fa-clipboard-check"></i>
-            <h2>&pound;50.00</h2>
-          </div>
-          <div class="referrals-type-button-content">
-            <div class="referrals-type-button-text">
-              <h2>Surveyor</h2>
-              <p>Torus</p>
-            </div>
-            <i class="fa-regular fa-plus"></i>
+          <div class="referrals-type-button-controls" ng-if="auth.isAuthorized(['superadmin', 'admin'])">
+            <a class="button" ng-click="updateReferralType($event, referralType)">Update</a>
+            <a class="button error" ng-click="deleteReferralType($event, referralType)">Delete</a>
           </div>
         </button>
       </div>
+      <button class="button" ng-click="updateReferralType($event)" ng-if="auth.isAuthorized(['superadmin', 'admin'])">Add referral type</button>
     </div>
     <div class="referrals-list">
       <div class="referrals-list-header">
