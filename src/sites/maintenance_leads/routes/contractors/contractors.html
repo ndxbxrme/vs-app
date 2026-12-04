@@ -7,7 +7,7 @@
       </div>
       <div class="col-sm-6 search d-flex align-items-center justify-content-end">
         <input type="text" ng-model="search" placeholder="Search Contractors" ng-change="page=1"/>
-        <button ng-click="openContractorModal()" class="button button-alt"></i>{{ mml('contractors-button-new') }} <i class="fa-light fa-plus"></i></button>
+        <button ng-click="openContractorModal()" class="button button-alt" ng-if="auth.isAuthorized([&quot;superadmin&quot;, &quot;admin&quot;])"></i>{{ mml('contractors-button-new') }} <i class="fa-light fa-plus"></i></button>
       </div>
       <div class="col-12 text-end">
         <div class="showing">Showing:<br>{{filterData.length}} of {{contractors.items.length}} contractor{{totalProps!==1?'s':''}}</div>

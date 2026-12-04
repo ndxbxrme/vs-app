@@ -14,6 +14,7 @@
     justify-content: space-between;
     margin-top: var(--section-gap);
     gap: 2em;
+    flex-wrap: wrap;
   }
   .referrals-title, .referrals-totals, .referrals-total, .referrals-count {
     display: flex;
@@ -47,7 +48,8 @@
     margin-top: var(--section-gap);
     .referrals-button-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(32rem, 24rem), 1fr));
+      gap: 1em;
     }
     button.referrals-type {
       display: grid;
@@ -55,14 +57,13 @@
       text-align: left;
       box-shadow: var(--box-shadow);
       border-radius: var(--border-radius);
-      .referrals-type-button-header {
+      margin: 0;
+      .referrals-type-button-header, .referrals-type-button-content {
         display: flex;
         justify-content: space-between;
         align-items: center;
       }
       .referrals-type-button-content {
-        display: flex;
-        align-items: center;
         gap: 2em;
         color: black;
       }
@@ -85,6 +86,9 @@
       }
       .referrals-list-arrow, .referrals-list-type-icon, .referrals-list-user {
         width: 1%;
+      }
+      .referrals-list-type-icon {
+
         padding-left: 1em;
         padding-right: 1em;
       }

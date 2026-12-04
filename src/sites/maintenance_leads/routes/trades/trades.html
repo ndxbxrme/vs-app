@@ -7,7 +7,7 @@
       </div>
       <div class="col-sm-6 search d-flex align-items-center justify-content-end">
         <input type="text" ng-model="search" placeholder="Search Trades" ng-change="page=1"/>
-        <button ng-click="openTrade('new')" class="button button-alt"></i>New Trade<i class="fa-light fa-plus"></i></button>
+        <button ng-click="openTrade('new')" class="button button-alt" ng-if="auth.isAuthorized([&quot;superadmin&quot;, &quot;admin&quot;])"></i>New Trade<i class="fa-light fa-plus"></i></button>
       </div>
       <div class="col-12 text-end">
         <div class="showing">Showing:<br>{{tradeFilterData.length}} of {{trades.items.length}} trade{{totalProps!==1?'s':''}}</div>
