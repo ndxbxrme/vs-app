@@ -48,7 +48,7 @@
             <h2>{{landlord.item._id ? 'Edit' : 'New'}} Landlord</h2>
           </div>
           <div class="modal-body">
-            <form name="myForm" novalidate="novalidate" autocomplete="off" ng-submit="save()">
+            <form name="myForm" novalidate="novalidate" autocomplete="off" ng-submit="save(myForm)">
               <div class="form-section">
                 <div ng-class="{warning: submitted && myForm.name.$invalid}" class="form-item c-input">
                   <label class="label">Name</label>
@@ -65,9 +65,10 @@
                 <div ng-if="!landlord.item._id" ng-class="{warning: submitted && myForm.addresses.$invalid}" class="form-item c-select">
                   <label class="label">Properties</label>
                   <div class="input-holder">
-                    <select sumoselect="{placeholder:'Select Properties', search:true}" ng-model="landlord.item.addresses" name="addresses" multiple="multiple">
+                    <select ng-if="addresses.length" sumoselect="{placeholder:'Select Properties', search:true}" ng-model="landlord.item.addresses" name="addresses" multiple="multiple">
                       <option ng-repeat="address in addresses" value="{{address._id}}">{{ address.name }}</option>
                     </select>
+                    <div ng-if="!addresses.length" class="properties-loading">Loading properties...</div>
                   </div>
                 </div>
                 <div ng-if="landlord.item._id" class="form-item">
@@ -78,12 +79,12 @@
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="controls modal-footer">
-              <button type="submit" class="button button-alt" ng-disabled="myForm.$pristine">Save</button>
-              <button type="button" ng-click="cancel()" class="button cancel">Cancel</button>
-            </div>
-          </form>
+              <div class="controls modal-footer">
+                <button type="submit" class="button button-alt">Save</button>
+                <button type="button" ng-click="cancel()" class="button cancel">Cancel</button>
+              </div>
+            </form>
+          </div>
           <a class="close-reveal-modal" ng-click="cancel()">&times;</a>
         </div>
       `;
@@ -215,10 +216,13 @@
       var addresses = [];
       
       issues.items.forEach(function(issue) {
-        if (currentPostcode !== issue.postcode.toUpperCase()) {
-          addresses.push(currentAddress);
+        var postcode = (issue.postcode || '').toUpperCase();
+        if (currentPostcode !== postcode) {
+          if (currentAddress) {
+            addresses.push(currentAddress);
+          }
           currentAddress = issue.address;
-          currentPostcode = issue.postcode.toUpperCase();
+          currentPostcode = postcode;
         } else {
           if (addressesMatch(currentAddress, issue.address)) {
             currentAddress = currentAddress.length > issue.address.length ? currentAddress : issue.address;
@@ -229,6 +233,9 @@
           }
         }
       });
+      if (currentAddress) {
+        addresses.push(currentAddress);
+      }
       
       $scope.addresses = [];
       addresses.forEach(function(address) {
@@ -254,12 +261,11 @@
     });
     }
     
-    $scope.save = function() {
+    $scope.save = function(form) {
       $scope.submitted = true;
-      if ($scope.myForm.$valid) {
+      if (form.$valid) {
         $scope.landlord.save().then(function() {
           alert.log('Landlord saved');
-          data.landlords.fetch();
           ndxModalInstance.close();
         }, function(err) {
           alert.error('Error saving landlord');

@@ -195,20 +195,38 @@
       color vs-orange
       font-size 1.5rem
   .weekly-calendar-key
-    span i
-      width 12px
-      height 12px
-      border-radius 50%
-    .category-incomplete i
-      background vs-grey
-    .category-awaiting-invoice i
-      background #5b408c
-    .category-completed i
-      background #28653a
-    .category-move-out i
-      background #0c4a6e
-    .category-inspection i
-      background #8d2f63
+    gap 10px
+    span
+      padding 5px 9px
+      border 1px solid
+      border-radius 7px
+      font-weight 600
+      i
+        color inherit
+        width 8px
+        height 8px
+        border-radius 2px
+        background currentColor
+    .category-incomplete
+      color vs-grey
+      background #f4f5f7
+      border-color vs-lightgrey
+    .category-awaiting-invoice
+      color #5b408c
+      background #f2edfc
+      border-color #d8cbed
+    .category-completed
+      color #28653a
+      background #edf8ef
+      border-color #bfe0c7
+    .category-move-out
+      color #0c4a6e
+      background #e6f7ff
+      border-color #b8ddec
+    .category-inspection
+      color #8d2f63
+      background #fcecf4
+      border-color #e8bfd4
   .weekly-calendar-totals
     gap 20px
     strong

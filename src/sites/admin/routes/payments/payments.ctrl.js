@@ -6,103 +6,52 @@ angular.module('vs-admin')
     template: require('./payments.html').default,
     scope: {},
     link: function(scope) {
+      scope.allPayments = [];
       scope.payments = [];
-      scope.paymentPages = {};
-      scope.pageCursors = {
-        1: null
-      };
-      scope.pagination = {
-        page: 1,
-        pageSize: 20,
-        total: 0
-      };
       scope.filters = {
         purpose: '',
         status: 'all'
       };
       scope.paymentPurposes = [];
-      scope.totalCount = null;
-      scope.totalCountIsMinimum = false;
-      scope.showingFrom = 0;
-      scope.showingTo = 0;
-      scope.activePage = 1;
+      scope.nextCursor = null;
       scope.loading = false;
       scope.error = null;
-      scope.loadPayments = function(cursor, page) {
+      scope.loadPayments = function(cursor) {
         const siteName = 'main';
         const endpoint = 'stripe-payments';
-        const targetPage = page || 1;
         const config = {
           headers: {
             Authorization: 'Bearer ' + $http.sites[siteName].token
-          },
-          params: {
-            limit: scope.pagination.pageSize,
-            status: scope.filters.status
           }
         };
         if (cursor) {
-          config.params.starting_after = cursor;
-        }
-        if (scope.filters.purpose) {
-          config.params.purpose = scope.filters.purpose;
-        }
-        if (targetPage === 1) {
-          config.params.include_total = true;
+          config.params = {
+            starting_after: cursor
+          };
         }
         scope.loading = true;
         scope.error = null;
         return $http.get($http.sites[siteName].url + '/api/' + endpoint, config).then(function(response) {
           const result = response.data;
           const responsePayments = result.data || [];
-          const filteredPayments = responsePayments.filter(scope.matchesActiveFilters);
-          const pageChunks = [];
-          for (let index = 0; index < filteredPayments.length; index += scope.pagination.pageSize) {
-            pageChunks.push(filteredPayments.slice(index, index + scope.pagination.pageSize));
-          }
-          if (!pageChunks.length) {
-            pageChunks.push([]);
-          }
-          pageChunks.forEach(function(pagePayments, index) {
-            pagePayments.forEach(function(payment) {
-              payment.expanded = false;
-            });
-            if (pagePayments.length) {
-              pagePayments[0].expanded = true;
-            }
-            scope.paymentPages[targetPage + index] = pagePayments;
+          responsePayments.forEach(function(payment) {
+            payment.expanded = false;
           });
-          const lastPage = targetPage + pageChunks.length - 1;
-          scope.pageCursors[lastPage + 1] = result.next_cursor;
-          scope.payments = pageChunks[0];
-          scope.activePage = targetPage;
-          scope.showingFrom = scope.payments.length ? (targetPage - 1) * scope.pagination.pageSize + 1 : 0;
-          scope.showingTo = scope.showingFrom ? scope.showingFrom + scope.payments.length - 1 : 0;
+          if (!cursor && responsePayments.length) {
+            responsePayments[0].expanded = true;
+          }
+          scope.allPayments = cursor ? scope.allPayments.concat(responsePayments) : responsePayments;
+          scope.nextCursor = result.next_cursor;
           responsePayments.forEach(function(payment) {
             const purpose = scope.getMetadataPurpose(payment);
             if (purpose && scope.paymentPurposes.indexOf(purpose) === -1) {
               scope.paymentPurposes.push(purpose);
             }
           });
-          (result.purpose_options || []).forEach(function(purpose) {
-            if (scope.paymentPurposes.indexOf(purpose) === -1) {
-              scope.paymentPurposes.push(purpose);
-            }
-          });
           scope.paymentPurposes.sort();
-          scope.pagination.total = result.next_cursor ? lastPage * scope.pagination.pageSize + 1 : (targetPage - 1) * scope.pagination.pageSize + filteredPayments.length;
-          if (typeof result.total_count === 'number') {
-            scope.totalCount = result.total_count;
-            scope.totalCountIsMinimum = false;
-          } else if (targetPage === 1) {
-            scope.totalCount = result.next_cursor ? filteredPayments.length + 1 : filteredPayments.length;
-            scope.totalCountIsMinimum = Boolean(result.next_cursor);
-          }
+          scope.applyFilters();
         }).catch(function() {
-          scope.error = 'Unable to load payments';
-          if (targetPage !== scope.activePage) {
-            scope.pagination.page = scope.activePage;
-          }
+          scope.error = cursor ? 'Unable to load more payments' : 'Unable to load payments';
         }).finally(function() {
           scope.loading = false;
         });
@@ -197,19 +146,7 @@ angular.module('vs-admin')
         payment.expanded = expanded;
       };
       scope.applyFilters = function() {
-        scope.paymentPages = {};
-        scope.pageCursors = {
-          1: null
-        };
-        scope.pagination.page = 1;
-        scope.pagination.total = 0;
-        scope.activePage = 1;
-        scope.payments = [];
-        scope.showingFrom = 0;
-        scope.showingTo = 0;
-        scope.totalCount = null;
-        scope.totalCountIsMinimum = false;
-        scope.loadPayments(null, 1);
+        scope.payments = scope.allPayments.filter(scope.matchesActiveFilters);
       };
       scope.setStatusFilter = function(status) {
         if (scope.filters.status === status) {
@@ -218,26 +155,7 @@ angular.module('vs-admin')
         scope.filters.status = status;
         scope.applyFilters();
       };
-      scope.$watch('pagination.page', function(page) {
-        if (!page || page === scope.activePage) {
-          return;
-        }
-        if (scope.loading) {
-          scope.pagination.page = scope.activePage;
-          return;
-        }
-        if (scope.paymentPages[page]) {
-          scope.payments = scope.paymentPages[page];
-          scope.activePage = page;
-          return;
-        }
-        if (scope.pageCursors[page]) {
-          scope.loadPayments(scope.pageCursors[page], page);
-          return;
-        }
-        scope.pagination.page = scope.activePage;
-      });
-      scope.loadPayments(null, 1);
+      scope.loadPayments();
     }
   };
 });

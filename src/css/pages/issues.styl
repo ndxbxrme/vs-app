@@ -275,10 +275,16 @@
     font-size 1.6rem
     font-weight 600
 
+.landlords-route .maintenance-pagination.pagination,
+.contractors-route .maintenance-pagination.pagination
+  @extend .issues-route .maintenance-pagination.pagination
+
 @media (max-width: 768px)
   .issues-route,
   .works-route,
-  .historic-route
+  .historic-route,
+  .landlords-route,
+  .contractors-route
     .search-row
       flex-direction column
       align-items flex-start !important

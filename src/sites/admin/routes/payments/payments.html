@@ -37,11 +37,13 @@
       </div>
 
       <div class="payment-count" aria-live="polite">
-        <span ng-if="!search">
-          Showing <strong>{{payments.length}}</strong> of
-          <strong>{{totalCount}}{{totalCountIsMinimum ? '+' : ''}}</strong> payments
+        <span ng-if="!search && !filters.purpose && filters.status === 'all'">
+          Showing <strong>{{payments.length}}</strong> loaded payments
         </span>
-        <span ng-if="search">Showing <strong>{{(payments | filter:search).length}}</strong> of {{payments.length}} payments</span>
+        <span ng-if="!search && (filters.purpose || filters.status !== 'all')">
+          Showing <strong>{{payments.length}}</strong> matching payments from <strong>{{allPayments.length}}</strong> loaded
+        </span>
+        <span ng-if="search">Showing <strong>{{(payments | filter:search).length}}</strong> of {{payments.length}} matching payments</span>
       </div>
     </div>
 
@@ -138,12 +140,15 @@
       </div>
     </section>
 
-    <pagination
-      class="pagination-sm pagination maintenance-pagination"
-      ng-model="pagination.page"
-      total="pagination.total"
-      page-size="pagination.pageSize"
-      show-first-last="true">
-    </pagination>
+    <div class="payment-load-more">
+      <button type="button" ng-if="nextCursor" ng-click="loadPayments(nextCursor)" ng-disabled="loading">
+        <i class="fa-light" ng-class="loading ? 'fa-spinner fa-spin' : 'fa-chevron-down'"></i>
+        {{loading ? 'Loading payments...' : 'Load more payments'}}
+      </button>
+      <span ng-if="!nextCursor && allPayments.length && !loading">
+        <i class="fa-light fa-circle-check"></i>
+        All available payments loaded
+      </span>
+    </div>
   </div>
 </div>

@@ -1,12 +1,24 @@
+<div class="modal contractor-max-issues-modal" role="alertdialog" aria-modal="true" aria-labelledby="contractor-max-issues-title">
+  <button type="button" class="close-reveal-modal" ng-click="cancel()" aria-label="Close">&times;</button>
 
-<div class="modal contractor-delete small">
-  <h1>Maximum Issues Reached</h1>
-  <h2>Sorry, this contractor has reached his maximum allowance. Please find another contactor</h2>
-  <form name="myForm" ng-submit="submit()">
-    <div class="controls">
-      <label> </label>
-      <button type="button" ng-click="cancel()">OK</button>
+  <div class="max-issues-warning-icon" aria-hidden="true">
+    <i class="fa-light fa-triangle-exclamation"></i>
+  </div>
+
+  <h1 id="contractor-max-issues-title">Maximum Issues Reached</h1>
+  <p class="max-issues-intro">This contractor has reached their maximum allowance of maintenance issues.</p>
+
+  <div class="max-issues-explanation">
+    <div class="max-issues-contractor-icon" aria-hidden="true">
+      <i class="fa-light fa-helmet-safety"></i>
     </div>
-  </form>
-  <!--a.close-reveal-modal(ng-click='cancel()') &times;-->
+    <div>
+      <strong>What does this mean?</strong>
+      <p>No new maintenance issues can be assigned to this contractor until existing issues are completed or reallocated.</p>
+    </div>
+  </div>
+
+  <div class="max-issues-actions">
+    <button type="button" class="max-issues-primary" ng-click="cancel()">Find Another Contractor</button>
+  </div>
 </div>

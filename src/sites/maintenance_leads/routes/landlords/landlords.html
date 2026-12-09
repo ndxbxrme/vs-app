@@ -31,9 +31,7 @@
       </div>
     </div>
     <div ng-show="!filterData.length" class="empty-table">No landlords match your current search</div>
-    <div class="paging-dir">
-      <pagination ng-model="page" total="landlords.total" page-size="limit"></pagination>
-    </div>
+    <pagination class="pagination-sm pagination maintenance-pagination" ng-model="page" total="landlords.total" page-size="limit" show-first-last="true"></pagination>
     <div ng-if="addresses.length" class="addresses">
       <div ng-repeat="address in addresses" class="address">{{ address }}</div>
     </div>

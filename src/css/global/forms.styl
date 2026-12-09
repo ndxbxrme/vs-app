@@ -213,3 +213,43 @@ body
             display none
     .SelectBox
       padding 10px
+
+  .landlord-modal
+    .properties-loading
+      padding 15px
+      border 1px solid vs-silver
+      border-radius 10px
+      color rgba(57,74,88,.618)
+    .SumoSelect
+      > .optWrapper
+        border 0
+        border-radius 10px
+        box-shadow 0 8px 24px rgba(0,0,0,.14)
+      &.open
+        > .optWrapper.multiple > .options li.opt
+          min-height 46px
+          padding 12px 16px 12px 48px
+          border-bottom 1px solid rgba(57,74,88,.1)
+          transition background-color .15s ease
+          &:hover
+            background-color rgba(242,90,35,.08)
+          &.selected
+            background-color rgba(242,90,35,.12)
+          label
+            line-height 22px
+            font-weight 500
+          span
+            display block
+            left 16px
+            width 24px
+            margin-left 0
+            i
+              width 18px
+              height 18px
+              border 2px solid vs-silver
+              border-radius 5px
+              box-shadow none
+              transition background-color .15s ease, border-color .15s ease
+          &.selected span i
+            background-color vs-orange
+            border-color vs-orange

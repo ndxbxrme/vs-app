@@ -60,7 +60,7 @@
             $scope.modal({
               template: require('../../modals/contractor-max-issues/contractor-max-issues.html').default,
               controller: 'maintenance_leadsIssueDeleteCtrl',
-              size: 'small'
+              size: 'large'
             }).then(function() {
               return;
             }, function(err) {

@@ -301,57 +301,38 @@
       color #b73832
       background #fff5f4
       border-color #ebc4c1
-  .maintenance-pagination.pagination
+  .payment-load-more
     display flex
     align-items center
     justify-content center
-    gap 6px
-    width fit-content
     margin 18px auto 25px
-    padding 7px
-    background white
-    border 1px solid vs-lightgrey
-    border-radius 30px
-    box-shadow 0 3px 8px rgba(0, 0, 0, 0.08)
-    .page
-      display inline-flex
+    button
+      display flex
       align-items center
       justify-content center
-      min-width 34px
-      height 34px
-      padding 0 10px !important
-      color vs-grey
-      background transparent
-      border 1px solid transparent
-      border-radius 20px
+      gap 9px
+      min-width 210px
+      padding 11px 22px
+      color white
+      background vs-orange
+      border 1px solid vs-orange
+      border-radius 24px
       font-weight 600
-      line-height 1
-      transition background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease
-      &:hover:not(.disabled)
-        color vs-orange
-        background #fff0ec
-        border-color #ffd6c7
-      &.selected
-        color white
-        background vs-orange
-        border-color vs-orange
-      &.disabled
-        color vs-silver
-        opacity 0.45
-      &.firstNumber,
-      &.last
-        min-width 52px
-      &.prev,
-      &.next
-        color vs-orange
-        font-size 0
-        &:before
-          font-size 2rem
-          font-weight 400
-      &.prev:before
-        content '‹'
-      &.next:before
-        content '›'
+      box-shadow 0 3px 8px rgba(0, 0, 0, 0.1)
+      transition background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease
+      &:hover:not(:disabled)
+        background darken(vs-orange, 8%)
+        border-color darken(vs-orange, 8%)
+        transform translateY(-1px)
+      &:disabled
+        cursor wait
+        opacity 0.7
+    span
+      display flex
+      align-items center
+      gap 8px
+      color #37834f
+      font-weight 600
 @media (max-width: 991px)
   .payments-route
     .payments-toolbar
@@ -423,12 +404,6 @@
           padding-top 18px
           border-top 1px solid #dfe5e1
           border-left 0
-    .maintenance-pagination.pagination
-      flex-wrap wrap
-      border-radius 15px
-      .firstNumber,
-      .last
-        display none
 @media (max-width: 479px)
   .payments-route
     .payment-details
