@@ -25,7 +25,9 @@ angular.module('vs-admin')
         case "Rejected":
           return "fa-cross rejected";
         case "Accepted":
-          return "fa-check accepted"
+          return "fa-check accepted";
+        case "Paid":
+          return "fa-coins accepted";
       }
     }
     $scope.updateStatus = (referral) => {
