@@ -93,7 +93,7 @@
           <td class="referrals-list-value">
             <h2>{{referral.type.value|currency:'£'}}</h2>
           </td>
-          <td ng-if="isAdmin">
+          <td ng-if="isAdmin" title="referral.statusDate | date:'dd/MM/yyyy'">
             <select ng-model="referral.status" ng-change="updateStatus(referral)">
               <option value="Pending">Pending</option>
               <option value="Rejected">Rejected</option>
@@ -101,7 +101,7 @@
               <option value="Paid">Paid</option>
             </select>
           </td>
-          <td ng-if="!isAdmin">
+          <td ng-if="!isAdmin" title="referral.statusDate | date:'dd/MM/yyyy'">
             <i class="fa-regular {{getStatusIcon(referral)}}"></i>&nbsp{{referral.status}}
           </td>
         </tr>
