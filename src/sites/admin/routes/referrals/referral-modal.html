@@ -1,0 +1,56 @@
+<div class="modal referral-modal large">
+  <div class="modal-header">
+    <div class="referral-modal-header">
+        <i class="fa-regular fa-user"></i>
+        <div class="referral-modal-header-text">
+            <h1>Add a Referral</h1>
+            <p>Enter the client details and choose a referral source.</p>
+        </div>
+    </div>
+    <a ng-click="cancel()" class="close-reveal-modal">&times;</a>
+  </div>
+  <div class="container-xl">
+    <div class="referrals-type-buttons">
+      <div class="referrals-button-grid">
+        <button class="referrals-type" ng-repeat="referralType in referralTypes.items" ng-class="{selected:referralType._id===selectedReferralType._id}" ng-click="selectReferralType(referralType)">
+          <div class="referrals-type-button-header">
+            <i class="fa-regular {{referralType.icon}}"></i>
+            <h2>{{referralType.value | currency : "£" : 2}}</h2>
+          </div>
+          <div class="referrals-type-button-content">
+            <div class="referrals-type-button-text">
+              <h2>{{referralType.name}}</h2>
+              <p>{{referralType.description}}</p>
+            </div>
+            <i class="fa-regular fa-plus"></i>
+          </div>
+        </button>
+      </div>
+    </div>
+    <form name="forms.myForm" ng-submit="submit()" novalidate>
+
+      <div class="form-item">
+        <label>Client Name</label>
+        <input type="text" name="client" placeholder="Full Name" ng-model="referral.client" required />
+      </div>
+      <div class="email-phone">
+        <div class="form-item">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="Email Address" ng-model="referral.email" required />
+        </div>
+        <div class="form-item">
+          <label>Phone Number</label>
+          <input type="text" name="phone" placeholder="eg 07XXX XXXXXX" ng-model="referral.phone" required />
+        </div>
+      </div>
+      <div class="form-item">
+        <label>Property Address</label>
+        <input type="text" name="address" placeholder="Enter the Property Address" ng-model="referral.address" required />
+      </div>
+      <div class="form-controls">
+        <button class="button cancel" ng-click="cancel()">Cancel</button>
+        <input type="submit" class="button submit" value="Add Referral" />
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<div class="modal referral-modal small">
+    <div class="modal-header">
+        <div class="referral-modal-header">
+            <i class="fa-regular {{referralType && referralType.icon ? referralType.icon : 'fa-user'}}"></i>
+            <div class="referral-modal-header-text">
+                <h1>{{referralType ? 'Update' : 'Add a'}} Referral Type</h1>
+                <p>Enter the referral type details.</p>
+            </div>
+        </div>
+        <a ng-click="cancel()" class="close-reveal-modal">&times;</a>
+    </div>
+    <div class="container-xl">
+    <form name="forms.myForm" ng-submit="submit()" novalidate>
+        <div class="form-item">
+            <label>Name</label>
+            <input type="text" name="name" ng-model="referralType.name" required />
+        </div>
+        <div class="form-item">
+            <label>Description</label>
+            <input type="text" name="description" ng-model="referralType.description" required />
+        </div>
+        <div class="form-item">
+            <label>Icon</label>
+            <input type="text" name="icon" ng-model="referralType.icon" required />
+        </div>
+        <div class="form-item">
+            <label>value</label>
+            <input type="text" name="value" ng-model="referralType.value" required />
+        </div>
+        <div class="form-controls">
+            <button type="button" class="button cancel" ng-click="cancel()">Cancel</button>
+            <input type="submit" class="button submit" value="{{referralType._id ? 'Update' : 'Add'}}" />
+        </div>
+    </form>
+    </div>
+</div>

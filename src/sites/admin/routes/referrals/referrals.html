@@ -1,0 +1,113 @@
+<div class="referrals">
+  <div class="container-xl">
+    <div class="referrals-header">
+      <div class="referrals-title">
+        <i class="fa-regular fa-handshake"></i>
+        <div class="referrals-title-text">
+          <h1>Referral Hub</h1>
+          <p>Refer clients to our trusted partners and earn rewards for every <strong>qualifying referral</strong>,</p>
+        </div>
+      </div>
+      <div>
+        <div class="referrals-totals">
+          <div class="referrals-total">
+            <i class="fa-regular fa-coins"></i>
+            <div class="referrals-total-text">
+              <p>Total earned</p>
+              <h1>{{totalValue|currency:'£' }}</h1>
+            </div>
+          </div>
+          <div class="referrals-count">
+            <i class="fa-regular fa-users"></i>
+            <div class="referrals-count-text">
+              <p>My referrals</p>
+              <h1>{{totalCount}}</h1>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="referrals-type-buttons">
+      <div class="referrals-type-header">
+        <h2>Make a referral</h2>
+        <button class="button" ng-click="updateReferralType($event)" ng-if="isAdmin">Add referral type</button>
+      </div>
+      <div class="referrals-button-grid">
+        <button class="referrals-type" ng-repeat="referralType in referralTypes.items" ng-click="openReferralModal(referralType)">
+          <div class="referrals-type-button-header">
+            <i class="fa-regular {{referralType.icon}}"></i>
+            <h2>{{referralType.value | currency : "£" : 2}}</h2>
+          </div>
+          <div class="referrals-type-button-content">
+            <div class="referrals-type-button-text">
+              <h2>{{referralType.name}}</h2>
+              <p>{{referralType.description}}</p>
+            </div>
+            <i class="fa-regular fa-plus"></i>
+          </div>
+          <div class="referrals-type-button-oprions" id="referrals-type-button-oprions-{{$index}}" ng-if="auth.checkRoles(['superadmin', 'admin'])">
+            <a class="button" ng-click="updateReferralType($event, referralType)">Update</a>
+            <a class="button error" ng-click="deleteReferralType($event, referralType)">Delete</a>
+          </div>
+        </button>
+      </div>
+    </div>
+    <div class="referrals-list">
+      <div class="referrals-list-header">
+        <h2>My recent referrals</h2>
+        <div class="referrals-list-filters">
+          <select ng-model="statusFilter">
+            <option value="">All referrals</option>
+            <option value="Pending">Pending</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Accepted">Accepted</option>
+          </select>
+        </div>
+      </div>
+      <table>
+        <thead ng-show="filterData.length">
+          <th></th>
+          <th></th>
+          <th>Client</th>
+          <th>Type</th>
+          <th>Reward</th>
+          <th>Status</th>
+        </thead>
+        <tr ng-repeat="referral in filterData=(referrals.items | filter:statusFilter | limitTo:limit:limit*(page-1))">
+          <td class="referrals-list-user">
+            <img gravatar-src="'{{referral.user.local.email}}'" title="{{referral.user.displayName}}" gravatar-size="32" class="user-avatar" />
+          </td>
+          <td class="referrals-list-type-icon">
+            <i class="fa-regular {{referral.type.icon}}"></i>
+          </td>
+          <td class="referrals-list-client">
+            <h4>{{referral.client}}</h4>
+            <p>{{referral.address}}</p>
+            <p>{{referral.date|date:'dd/MM/yyyy'}}</p>
+          </td>
+          <td class="referrals-list-type">
+            <h4>{{referral.type.name}}</h4>
+            <p>{{referral.type.description}}</p>
+          </td>
+          <td class="referrals-list-value">
+            <h2>{{referral.type.value|currency:'£'}}</h2>
+          </td>
+          <td ng-if="isAdmin">
+            <select ng-model="referral.status" ng-change="updateStatus(referral)">
+              <option value="Pending">Pending</option>
+              <option value="Rejected">Rejected</option>
+              <option value="Accepted">Accepted</option>
+            </select>
+          </td>
+          <td ng-if="!isAdmin">
+            <i class="fa-regular {{getStatusIcon(referral)}}"></i>&nbsp{{referral.status}}
+          </td>
+        </tr>
+      </table>
+    </div>
+    <pagination class="pagination-sm pagination" total="filterData.length" ng-model="page" page-size="limit" page-change="pageChange" show-first-last="true"></pagination>
+    <div class="nothing-to-show" ng-show="filterData.length===0">
+      <h3>Nothing to show</h3>
+    </div>
+  </div>
+</div>

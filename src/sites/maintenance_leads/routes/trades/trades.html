@@ -5,7 +5,7 @@
         <h1>Trades</h1>
         <p>Manage contractor trades</p>
       </div>
-      <button type="button" ng-click="openTrade('new')" class="button button-alt trades-add-button" ng-if="auth.isAuthorized(['superadmin', 'admin'])">
+      <button type="button" ng-click="openTrade('new')" class="button button-alt trades-add-button" ng-if="auth.checkRoles(['superadmin', 'admin'])">
         Add Trade <i class="fa-light fa-plus" aria-hidden="true"></i>
       </button>
     </div>
@@ -53,7 +53,7 @@
           <i class="fa-light fa-chevron-right trade-chevron" aria-hidden="true"></i>
         </button>
 
-        <div class="trade-actions" ng-if="auth.isAuthorized(['superadmin', 'admin'])">
+        <div class="trade-actions" ng-if="auth.checkRoles(['superadmin', 'admin'])">
           <button type="button" class="trade-menu-trigger" ng-click="toggleTradeMenu(trade, $event)" ng-attr-aria-expanded="{{openTradeMenuId === trade._id}}" aria-haspopup="true" aria-label="Actions for {{trade.name}}">
             <i class="fa-solid fa-ellipsis" aria-hidden="true"></i>
           </button>

@@ -36,7 +36,7 @@
         </div>
       </div>
 
-      <button type="button" ng-click="openContractorModal()" class="button button-alt contractors-add-button" ng-if="auth.isAuthorized(['superadmin', 'admin'])">
+      <button type="button" ng-click="openContractorModal()" class="button button-alt contractors-add-button" ng-if="auth.checkRoles(['superadmin', 'admin'])">
         {{mml('contractors-button-new')}} <i class="fa-light fa-plus" aria-hidden="true"></i>
       </button>
 
@@ -84,7 +84,7 @@
           <button type="button" ng-click="openContractorIssues(contractor)" ng-disabled="!contractor.issues.total" class="contractor-view-button">
             View List <i class="fa-light fa-eye" aria-hidden="true"></i>
           </button>
-          <div class="contractor-more-actions" ng-if="auth.isAuthorized(['superadmin', 'admin'])">
+          <div class="contractor-more-actions" ng-if="auth.checkRoles(['superadmin', 'admin'])">
             <button type="button" class="contractor-menu-trigger" ng-click="toggleContractorMenu(contractor, $event)" ng-attr-aria-expanded="{{openContractorMenuId === contractor._id}}" aria-haspopup="true" aria-label="Actions for {{contractor.name}}">
               <i class="fa-solid fa-ellipsis" aria-hidden="true"></i>
             </button>

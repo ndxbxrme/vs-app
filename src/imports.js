@@ -37,6 +37,7 @@ import './sites/admin/routes/kadmin/kadmin.ctrl.js';
 import './sites/admin/routes/kadmin/kadmin.routes.js';
 import './sites/admin/routes/sms-templates/sms-templates.ctrl.js';
 import './sites/admin/routes/sms-templates/sms-templates.routes.js';
+import './sites/admin/routes/referrals/referrals.js';
 
 //LETTINGS
 
