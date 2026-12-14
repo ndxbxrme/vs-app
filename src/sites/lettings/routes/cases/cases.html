@@ -26,6 +26,9 @@
   
     <div class="properties-list" ng-show="filterData.length &gt; 0">
       <div class="property-card" ng-repeat="property in filterData =(properties.items | filter:{&quot;deleted&quot;:false} | filter:{&quot;search&quot;:search} | filter:{&quot;milestoneStatus&quot;:filter}  | orderBy:sort) | limitTo:limit:limit*(page-1)" ng-class="{&quot;has-request&quot;:hasRequest(property)}">
+        <div class="property-consultant-avatar" ng-if="getConsultant(property.$case.item.consultant)">
+          <img gravatar-src="getConsultant(property.$case.item.consultant).local.email || getConsultant(property.$case.item.consultant).email" gravatar-size="40" alt="{{getConsultant(property.$case.item.consultant).displayName}}"/>
+        </div>
         <div class="property-main row g-5">
           
           <div class="property-image col-md-3">
@@ -45,6 +48,7 @@
               <div class="property-tenants"><strong>Tenant{{property.$case.item.Tenants.length > 1 ? 's' : ''}}:</strong> 
                 <span ng-repeat="tenant in property.$case.item.Tenants">{{tenant.Person.ContactName}}<span ng-if="!$last">, </span></span>
               </div>
+              <div class="property-consultant"><strong>Consultant:</strong> {{getConsultant(property.$case.item.consultant).displayName || 'Not assigned'}}</div>
             </div>
           </div>
           

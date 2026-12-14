@@ -131,6 +131,24 @@ const {propertyAdminFunctions, initForSale} = require('../../../../services/prop
     $scope.progressions = $scope.list('lettings:progressions', {
       sort: 'i'
     });
+    $scope.consultants = $scope.list('main:users', {
+      pageSize: 1000
+    }, function(users) {
+      users.items = users.items.filter(function(user) {
+        var legacyRole = user.local && user.local.sites && user.local.sites.lettings;
+        var siteRole = user.siteRoles && user.siteRoles.find(function(role) {
+          return role.siteId === 'lettings';
+        });
+        return user.displayName && ((siteRole && siteRole.role !== 'no access') || (legacyRole && legacyRole.role !== 'no access'));
+      }).sort(function(a, b) {
+        return a.displayName.localeCompare(b.displayName);
+      });
+    });
+    $scope.getConsultant = function(consultantId) {
+      return ($scope.consultants.items || []).find(function(user) {
+        return user._id === consultantId;
+      }) || null;
+    };
     $scope.stopCallback = function() {
       return $timeout(function() {
         if ($scope.getTime().time === 0) {

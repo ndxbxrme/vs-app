@@ -4,6 +4,30 @@ angular.module('vs-lettings').controller('lettingsAgreedPropertiesCtrl', functio
   $scope.month = data.month;
   $scope.year = data.year;
   $scope.auth = $scope.$parent.auth || {};
+  $scope.consultants = $scope.list('main:users', {
+    pageSize: 1000
+  });
+  $scope.getConsultant = function(consultantId) {
+    return ($scope.consultants.items || []).find(function(user) {
+      return user._id === consultantId;
+    }) || null;
+  };
+  $scope.month.properties.forEach(function(property) {
+    property.$case = $scope.list('lettings:properties', {
+      where: {
+        _id: property._id
+      },
+      pageSize: 1
+    }, function(cases) {
+      if (cases.items && cases.items[0] && cases.items[0].uId) {
+        property.$caseDetail = $scope.single('lettings:properties', cases.items[0].uId);
+      }
+    });
+  });
+  $scope.getConsultantForProperty = function(property) {
+    var caseRecord = property.$caseDetail && property.$caseDetail.item;
+    return $scope.getConsultant(caseRecord && caseRecord.consultant);
+  };
   
   $scope.save = function(property) {
     if (data.save) {

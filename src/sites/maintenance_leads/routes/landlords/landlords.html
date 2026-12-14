@@ -1,40 +1,82 @@
 
 <div class="landlords-route route">
   <div class="container-xl">
-    
-    <div class="row align-items-center">
-      <div class="col-sm-6">
-        <h1><i class="fa-duotone fa-light fa-user-tie"></i> {{ mml('landlords-heading') }}</h1>
-      </div>
-      <div class="col-sm-6 search d-flex align-items-center justify-content-end">
-        <input type="text" ng-model="search" placeholder="Search Landlords" ng-change="page=1"/>
-        <button ng-click="openLandlordModal()" class="button button-alt">{{ mml('landlords-button-new') }} <i class="fa-light fa-plus"></i></button>
-      </div>
-      <div class="col-12 text-end">
-        <div class="showing">Showing {{filterData.length}} of {{landlords.items.length}} landlord{{totalProps!==1?'s':''}}</div>
+    <div class="landlords-header">
+      <div>
+        <h1><i class="fa-duotone fa-light fa-user-tie"></i> {{mml('landlords-heading')}}</h1>
+        <p>Manage maintenance landlords and their properties</p>
       </div>
     </div>
 
-    <div class="landlords row g-5">
-      <div ng-repeat="landlord in filterData =(landlords.items | filter:search | orderBy:sort | limitTo:limit:limit*(page-1))" class="landlord col-lg-4 col-6">
-        <div class="inner">
-          <div ng-click="openLandlordModal(landlord)" ng-class="{empty:!landlord.addresses.length}" class="landlord-heading row">
-            <div class="name col-8">{{ landlord.name }}</div>
-            <div class="no-issues col-4">
-              <div class="label">Properties</div>
-              <div class="number">{{ landlord.addresses.length }}</div>
+    <div class="landlords-toolbar">
+      <label class="landlords-search">
+        <i class="fa-light fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" ng-model="search" placeholder="Search landlords..." ng-change="page=1" aria-label="Search landlords"/>
+      </label>
+
+      <button type="button" ng-click="openLandlordModal()" class="button button-alt landlords-add-button" ng-if="auth.isAuthorized(['superadmin', 'admin'])">
+        {{mml('landlords-button-new')}} <i class="fa-light fa-plus" aria-hidden="true"></i>
+      </button>
+
+      <div class="landlords-count">{{filteredLandlords.length}} landlord{{filteredLandlords.length !== 1 ? 's' : ''}}</div>
+    </div>
+
+    <div class="landlords-list" ng-show="filteredLandlords.length">
+      <div class="landlords-list-header" aria-hidden="true">
+        <span>Landlord</span>
+        <span>Contact</span>
+        <span>Properties</span>
+        <button type="button" class="landlords-sort-button" ng-click="sortLandlordsByIssues()" ng-attr-aria-label="Sort by issues {{landlordSort === 'issues.total' && landlordSortReverse ? 'ascending' : 'descending'}}">
+          Issues
+          <i class="fa-light" ng-class="landlordSort !== 'issues.total' ? 'fa-sort' : (landlordSortReverse ? 'fa-arrow-down-short-wide' : 'fa-arrow-up-short-wide')" aria-hidden="true"></i>
+        </button>
+        <span></span>
+      </div>
+
+      <article class="landlord-row" ng-class="{'menu-open': openLandlordMenuId === landlord._id}" ng-repeat="landlord in (filteredLandlords = (landlords.items | filter:search | orderBy:landlordSort:landlordSortReverse)) | limitTo:limit:((page-1) * limit) track by landlord._id">
+        <div class="landlord-identity">
+          <span class="landlord-icon">
+            <i class="fa-duotone fa-light fa-user-tie" aria-hidden="true"></i>
+          </span>
+          <strong>{{landlord.name}}</strong>
+        </div>
+
+        <div class="landlord-contact">
+          <span ng-if="landlord.phone"><i class="fa-regular fa-mobile" aria-hidden="true"></i>{{landlord.phone}}</span>
+          <span ng-if="landlord.email"><i class="fa-regular fa-envelope" aria-hidden="true"></i>{{landlord.email}}</span>
+          <span ng-if="!landlord.phone && !landlord.email">No contact details</span>
+        </div>
+
+        <div class="landlord-count-badge" ng-class="{active: landlord.addresses.length}" title="{{landlord.addresses.length}} properties">
+          {{landlord.addresses.length || 0}}
+        </div>
+
+        <div class="landlord-count-badge issues" ng-class="{active: landlord.issues.total}" title="{{landlord.issues.total || 0}} active issues">
+          {{landlord.issues.total || 0}}
+        </div>
+
+        <div class="landlord-row-actions">
+          <button type="button" ng-click="openLandlordProperties(landlord)" ng-disabled="!landlord.addresses.length" class="landlord-view-button">
+            View List <i class="fa-light fa-eye" aria-hidden="true"></i>
+          </button>
+          <div class="landlord-more-actions" ng-if="auth.checkRoles(['superadmin', 'admin'])">
+            <button type="button" class="landlord-menu-trigger" ng-click="toggleLandlordMenu(landlord, $event)" ng-attr-aria-expanded="{{openLandlordMenuId === landlord._id}}" aria-haspopup="true" aria-label="Actions for {{landlord.name}}">
+              <i class="fa-solid fa-ellipsis" aria-hidden="true"></i>
+            </button>
+            <div class="landlord-action-menu" ng-if="openLandlordMenuId === landlord._id">
+              <button type="button" ng-click="$event.stopPropagation(); openLandlordMenuId=null; openLandlordModal(landlord)">
+                Edit <i class="fa-light fa-pencil" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="delete" ng-click="$event.stopPropagation(); openLandlordMenuId=null; deletelandlord(landlord)">
+                Delete <i class="fa-light fa-trash" aria-hidden="true"></i>
+              </button>
             </div>
           </div>
-          <button type="button" ng-click="openLandlordProperties(landlord)" ng-show="landlord.addresses.length" class="button">View List <i class="fa-light fa-duotone fa-eye"></i></button>
-          <button type="button" ng-click="deletelandlord(landlord)" ng-if="auth.checkRoles([&quot;superadmin&quot;, &quot;admin&quot;])" class="button-alt button">Delete <i class="fa-light fa-duotone fa-trash-alt"></i></button>
         </div>
-      </div>
+      </article>
     </div>
-    <div ng-show="!filterData.length" class="empty-table">No landlords match your current search</div>
-    <pagination class="pagination-sm pagination maintenance-pagination" ng-model="page" total="landlords.total" page-size="limit" show-first-last="true"></pagination>
-    <div ng-if="addresses.length" class="addresses">
-      <div ng-repeat="address in addresses" class="address">{{ address }}</div>
-    </div>
-  
+
+    <div ng-show="landlords.items && !filteredLandlords.length" class="empty-table">No landlords match your current search</div>
+    <pagination class="pagination-sm pagination maintenance-pagination" ng-model="page" total="filteredLandlords.length" page-size="limit" show-first-last="true"></pagination>
   </div>
 </div>

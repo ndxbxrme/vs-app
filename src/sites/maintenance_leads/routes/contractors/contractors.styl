@@ -2,6 +2,7 @@
   .trade-list
     column-count 3
     column-gap 24px
+    margin-bottom 30px
   .trade-option
     display flex
     align-items center
@@ -13,6 +14,10 @@
     input
       margin 0
       flex-shrink 0
+      border-radius 3px
+      border 2px solid #ccc
+      &:before
+        border-radius 3px
   @media (max-width: 767px)
     .trade-list
       column-count 2
@@ -85,14 +90,12 @@
     height 44px
     margin 0 !important
     white-space nowrap
-
   .contractors-count
     min-width 105px
     color vs-grey
     font-size 1.45rem
     font-weight 600
     text-align right
-
   .trades-filter
     position relative
     flex 0 0 240px

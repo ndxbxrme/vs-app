@@ -256,9 +256,9 @@
     col.service-column
       width 50px
     col.date-column
-      width 105px
+      width 95px
     col.progress-column
-      width 135px
+      width 160px
     border-collapse separate
     border-spacing 0
     font-size 1.2rem
@@ -286,6 +286,7 @@
       a
         color vs-grey
         font-size 1.4rem
+        
         &:hover
           color vs-orange
     .progression-date
@@ -324,7 +325,7 @@
       font-weight 600
     .progression-meter
       display grid
-      grid-template-columns 75px minmax(35px, 1fr)
+      grid-template-columns 75px minmax(35px, 1fr) 28px
       align-items center
       column-gap 8px
       row-gap 3px
@@ -345,6 +346,19 @@
         font-weight 400
         color vs-grey
         white-space nowrap
+      .progression-consultant-avatar
+        grid-column 3
+        grid-row 1 / span 2
+        display flex
+        width 32px
+        height 32px
+        margin-left 8px
+        img
+          display block
+          width 32px
+          height 32px
+          border 2px solid white
+          border-radius 50%
     .progression-track
       width 75px
       height 7px

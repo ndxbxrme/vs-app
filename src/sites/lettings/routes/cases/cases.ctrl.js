@@ -10,6 +10,14 @@
       }, 200);
     };
     $scope.nodeleted = 0;
+    $scope.consultants = $scope.list('main:users', {
+      pageSize: 1000
+    });
+    $scope.getConsultant = function(consultantId) {
+      return ($scope.consultants.items || []).find(function(user) {
+        return user._id === consultantId;
+      }) || null;
+    };
     $scope.propsOpts = {
       where: {
         RoleStatus: 'OfferAccepted',

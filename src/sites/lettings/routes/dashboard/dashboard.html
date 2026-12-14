@@ -101,6 +101,9 @@
                         <div class="progression-fill" ng-style="{width:row.percent + '%'}"></div>
                       </div>
                       <strong>{{row.percent}}%</strong>
+                      <span class="progression-consultant-avatar" ng-if="consultant = getConsultant(row.property.consultant)" aria-label="Assigned consultant: {{consultant.displayName}}">
+                        <img gravatar-src="consultant.local.email || consultant.email" gravatar-size="32" alt="{{consultant.displayName || 'Assigned consultant'}}"/>
+                      </span>
                       <small class="progression-ready-label" ng-if="row.percent >= 67">Move in ready</small>
                     </div>
                     <span ng-if="row.percent === null" title="{{row.missing}} mapped milestones unavailable">Unavailable</span>

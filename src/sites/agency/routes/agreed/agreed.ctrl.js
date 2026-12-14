@@ -198,6 +198,7 @@
           commission: ov.commission || (property.role && property.role.Commission) || 0,
           date: ov.date || property.startDate,
           roleId: property.roleId,
+          consultant: property.consultant,
           delisted: property.delisted,
           completeBeforeDelisted
         });
@@ -295,9 +296,15 @@
                     </a>
                     <div class="property-number" ng-if="!property.roleId">{{$index + 1}}</div>
                     <div class="property-address" ng-if="!property.roleId">{{::property.address}} <span class="property-commission" ng-bind-html="::(property.commission | currency:'£' | currencyFormat)"></span></div>
-                    <div class="property-controls" ng-show="auth.checkRoles(['admin','superadmin'])">
-                      <a href="" ng-click="edit(property)"><i class="fa-light fa-pen-to-square"></i></a>
-                      <a href="" ng-click="deleteProperty(property)"><i class="fa-light fa-trash-can"></i></a>
+                    <div class="property-actions">
+                      <div class="property-consultant" title="{{getConsultant(property.consultant).displayName || 'Not assigned'}}">
+                        <img ng-if="getConsultant(property.consultant)" gravatar-src="getConsultant(property.consultant).local.email || getConsultant(property.consultant).email" gravatar-size="32" alt="{{getConsultant(property.consultant).displayName}}"/>
+                        <i ng-if="!getConsultant(property.consultant)" class="fa-duotone fa-light fa-circle-user"></i>
+                      </div>
+                      <div class="property-controls" ng-show="auth.checkRoles(['admin','superadmin'])">
+                        <a href="" ng-click="edit(property)"><i class="fa-light fa-pen-to-square"></i></a>
+                        <a href="" ng-click="deleteProperty(property)"><i class="fa-light fa-trash-can"></i></a>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -367,6 +374,14 @@
     $scope.save = data.save;
     $scope.deleteProperty = data.deleteProperty;
     $scope.cancelEdit = data.cancelEdit;
+    $scope.consultants = $scope.list('main:users', {
+      pageSize: 1000
+    });
+    $scope.getConsultant = function(consultantId) {
+      return ($scope.consultants.items || []).find(function(user) {
+        return user._id === consultantId;
+      }) || null;
+    };
     
     $scope.cancel = function() {
       return ndxModalInstance.dismiss();

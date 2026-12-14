@@ -114,6 +114,16 @@
     .snapshot
       margin 0px
       height auto
+      width 100%
+      flex-wrap nowrap
+      .snapshot-item
+        flex 1 1 0
+        width auto !important
+        min-width 0
+        &:last-child
+          flex-grow 1.25
+        .snapshot-value
+          white-space nowrap
   .properties-list
     max-height 60vh
     overflow-y auto
@@ -209,6 +219,26 @@
             transition color 0.2s
             &:hover
               color vs-orange
+        .property-actions
+          display flex
+          align-items center
+          gap 10px
+          flex-shrink 0
+        .property-consultant
+          display flex
+          align-items center
+          color vs-grey
+          img
+            width 28px
+            height 28px
+            border-radius 50%
+            object-fit cover
+            flex-shrink 0
+          > i
+            width 28px
+            text-align center
+            font-size 2.2rem
+            color vs-lightgrey
       .property-date
         color vs-lightgrey
         position absolute 
@@ -221,6 +251,18 @@
         font-weight 700
         display inline-block
         margin-left 10px
+  @media (max-width: 650px)
+    .modal-header
+      .snapshot
+        width 100%
+        flex-wrap wrap
+        .snapshot-item,
+        .snapshot-item:last-child
+          flex 1 1 100%
+          width 100%
+          min-width 0
+        .snapshot-value
+          font-size 2.8rem
 .solicitors-route
   padding-bottom 30px
   .cases

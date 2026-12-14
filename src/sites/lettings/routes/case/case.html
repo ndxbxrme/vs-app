@@ -82,6 +82,14 @@
                     Service Level
                   </p>
                 </div>
+                <div class="result consultant-result">
+                  <img ng-if="getConsultant(property.item.$case.item.consultant)" gravatar-src="getConsultant(property.item.$case.item.consultant).local.email || getConsultant(property.item.$case.item.consultant).email" gravatar-size="36" alt="{{getConsultant(property.item.$case.item.consultant).displayName}}"/>
+                  <i ng-if="!getConsultant(property.item.$case.item.consultant)" class="fa-duotone fa-light fa-user-circle"></i>
+                  <p>
+                    <span>{{getConsultant(property.item.$case.item.consultant).displayName || 'Not assigned'}}</span>
+                    Consultant
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -198,6 +206,13 @@
                   <option value="yes">Yes</option>
                   <option value="vs-arranging">VS Arranging</option>
                   <option value="landlord-arranging">Landlord Arranging</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label>Consultant</label>
+                <select ng-model="property.item.$case.item.consultant">
+                  <option value="">Unassigned</option>
+                  <option ng-repeat="consultant in consultants.items track by consultant._id" ng-value="consultant._id">{{consultant.displayName}}</option>
                 </select>
               </div>
             </div>

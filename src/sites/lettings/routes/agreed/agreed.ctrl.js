@@ -167,9 +167,15 @@ function updateTargets() {
                     </a>
                     <div class="property-number" ng-if="!getRoleId(property)">{{$index + 1}}</div>
                     <div class="property-address" ng-if="!getRoleId(property)">{{::property.address}} <span class="property-commission" ng-bind-html="::(property.commission | currency:'£' | currencyFormat)"></span></div>
-                    <div class="property-controls" ng-show="auth.checkRoles(['admin','superadmin'])">
-                      <a href="" ng-click="edit(property)"><i class="fa-light fa-pen-to-square"></i></a>
-                      <a href="" ng-click="deleteProperty(property)"><i class="fa-light fa-trash-can"></i></a>
+                    <div class="property-actions">
+                      <div class="property-consultant" title="{{getConsultantForProperty(property).displayName || 'Not assigned'}}">
+                        <img ng-if="getConsultantForProperty(property)" gravatar-src="getConsultantForProperty(property).local.email || getConsultantForProperty(property).email" gravatar-size="32" alt="{{getConsultantForProperty(property).displayName}}"/>
+                        <i ng-if="!getConsultantForProperty(property)" class="fa-duotone fa-light fa-circle-user"></i>
+                      </div>
+                      <div class="property-controls" ng-show="auth.checkRoles(['admin','superadmin'])">
+                        <a href="" ng-click="edit(property)"><i class="fa-light fa-pen-to-square"></i></a>
+                        <a href="" ng-click="deleteProperty(property)"><i class="fa-light fa-trash-can"></i></a>
+                      </div>
                     </div>
                   </div>
                 </div>

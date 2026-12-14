@@ -42,6 +42,7 @@
     margin-bottom: 10px
     
   .property-card
+    position relative
     background white
     border-radius 10px
     border 1px solid vs-lightgrey
@@ -58,6 +59,21 @@
     &.has-request
       border 2px solid vs-orange
       animation pulse 2s infinite
+
+    > .property-consultant-avatar
+      position absolute
+      z-index 2
+      top 16px
+      right 20px
+      width 40px
+      height 40px
+      img
+        display block
+        width 40px
+        height 40px
+        border 2px solid white
+        border-radius 50%
+        box-shadow 0 1px 5px rgba(0,0,0,.2)
       
   .property-status
     padding 20px 0px 20px 20px
@@ -108,6 +124,7 @@
     .property-address,
     .property-landlord,
     .property-tenants,
+    .property-consultant,
     .purchase-price,
     .fees
       font-size 1.8rem
@@ -136,7 +153,7 @@
           margin-right 5px
             
   .property-stats-actions
-    padding 20px 30px 20px 30px
+    padding 20px 80px 20px 30px
     display flex
     flex-direction column
     align-items flex-start
@@ -212,7 +229,7 @@
       border none
     .property-stats-actions
       margin 0px 0px 0px 15px
-      padding 20px 20px 0px 20px
+      padding 20px 70px 0px 20px
       display flex
       justify-content space-between
       align-items flex-start
@@ -243,6 +260,7 @@
       .property-address,
       .property-landlord,
       .property-tenants,
+      .property-consultant,
       .purchase-price,
       .fees
         font-size 1.4rem
@@ -250,7 +268,7 @@
         margin-bottom 5px
     .property-stats-actions
       margin 0px 0px 0px 15px
-      padding 20px 0px 20px 20px
+      padding 20px 60px 20px 20px
       display flex
       flex-direction column
       justify-content flex-start

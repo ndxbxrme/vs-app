@@ -11,6 +11,17 @@ const progressionLayout = require('../../services/progression-layout');
         scope.progressionGroups = progressionLayout.groups;
         scope.progressionColumns = progressionLayout.columns;
         scope.progressionRows = [];
+        scope.consultants = scope.list('main:users', {
+          pageSize: 20
+        });
+        scope.getConsultant = function(consultantId) {
+          if (!consultantId) {
+            return null;
+          }
+          return (scope.consultants.items || []).find(function(user) {
+            return user._id === consultantId;
+          }) || null;
+        };
         const caseRecords = new Map();
         const refreshCaseState = function() {
           const records = Array.from(caseRecords.values());
