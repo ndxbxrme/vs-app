@@ -9,6 +9,9 @@
   h1, h2, h4 {
     font-weight: bold;
   }
+  table, .nothing-to-show {
+    margin-bottom: 2em;
+  }
   .referrals-header {
     display:flex;
     justify-content: space-between;
@@ -76,6 +79,10 @@
   .referrals-list-header, .referrals-type-header {
     display: flex;
     justify-content: space-between;
+  }
+  .referrals-list-filters {
+    display: flex;
+    gap: 1em;
   }
   .referrals-list {
     margin-top: var(--section-gap);

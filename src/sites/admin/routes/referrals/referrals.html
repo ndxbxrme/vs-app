@@ -56,7 +56,8 @@
       <div class="referrals-list-header">
         <h2>My recent referrals</h2>
         <div class="referrals-list-filters">
-          <select ng-model="statusFilter">
+          <button ng-click="toggleViewMode($event)">{{viewMode==='list' ? 'Show Payable' : 'Show Referrals'}}</button>
+          <select ng-model="statusFilter" ng-show="viewMode==='list'">
             <option value="">All referrals</option>
             <option value="Pending">Pending</option>
             <option value="Rejected">Rejected</option>
@@ -66,7 +67,7 @@
           </select>
         </div>
       </div>
-      <table>
+      <table ng-show="viewMode==='list'">
         <thead ng-show="filterData.length">
           <th></th>
           <th></th>
@@ -108,10 +109,35 @@
           </td>
         </tr>
       </table>
+      <table ng-show="viewMode==='payable' && payableList.length">
+        <thead>
+          <th></th>
+          <th>User</th>
+          <th>Payable referrals</th>
+          <th>Rewards due</th>
+          <th></th>
+        </thead>
+        <tbody>
+          <tr ng-repeat="payable in payableList">
+            <td class="referrals-list-user">
+              <img gravatar-src="'{{payable.userEmail}}'" title="{{payable.userName}}" gravatar-size="32" class="user-avatar" />
+            </td>
+            <td>{{payable.userName}}</td>
+            <td>{{payable.count}}</td>
+            <td class="referrals-list.value">{{payable.value | currency : "£" : 2}}</td>
+            <td>
+              <button ng-click="payablePaid($event, payable)">Paid</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="nothing-to-show" ng-show="viewMode==='payable' && !payableList.length">Nothing is currently payable.</div>
     </div>
-    <pagination class="pagination-sm pagination" total="filterData.length" ng-model="page" page-size="limit" page-change="pageChange" show-first-last="true"></pagination>
-    <div class="nothing-to-show" ng-show="filterData.length===0">
-      <h3>Nothing to show</h3>
+    <div ng-show="viewMode==='list'">
+      <pagination class="pagination-sm pagination" total="filterData.length" ng-model="page" page-size="limit" page-change="pageChange" show-first-last="true"></pagination>
+      <div class="nothing-to-show" ng-show="filterData.length===0">
+        <h3>Nothing to show</h3>
+      </div>
     </div>
   </div>
 </div>

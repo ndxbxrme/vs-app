@@ -7,17 +7,52 @@ angular.module('vs-admin')
     $scope.totalCount = 0;
     $scope.page = 1;
     $scope.limit = 30;
+    $scope.payableList = [];
+    $scope.viewMode = 'list';
     $scope.referrals = $scope.list('main:referrals', $scope.isAdmin ? null : {where:{user:{_id:$scope.auth.getUser()._id}}}, (referrals) => {
       $scope.totalValue = 0;
       $scope.totalCount = 0;
+      $scope.payableList = [];
       const userId = $scope.auth.getUser()._id;
       referrals.items.forEach(referral => {
         if(referral.user._id===userId && referral.status==='Accepted') {
           $scope.totalCount++;
           $scope.totalValue += referral.type.value;
         }
+        if(referral.status==='Payable') {
+          const payableItem = $scope.payableList.find(pi => pi.userId===referral.user._id);
+          if(payableItem) {
+            payableItem.count++;
+            payableItem.value += referral.type.value;
+          }
+          else {
+            $scope.payableList.push({
+              userId: referral.user._id,
+              userEmail: referral.user.local.email,
+              userName: referral.user.displayName,
+              count: 1,
+              value: referral.type.value
+            });
+          }
+        }
       })
     });
+    $scope.payablePaid = ($event, payable) => {
+      $event.preventDefault();
+      $event.stopPropagation();
+      $scope.referrals.items.forEach(referral => {
+        if(referral.user._id===payable.userId && referral.status==='Payable') {
+          referral.status = 'Paid';
+          $scope.referrals.save(referral);
+        }
+      });
+      $scope.payableList = $scope.payableList.filter(pi => pi.userId !== payable.userId);
+    }
+    $scope.toggleViewMode = ($event) => {
+      $event.preventDefault();
+      $event.stopPropagation();
+      $scope.viewMode = $scope.viewMode==='list' ? 'payable' : 'list';
+    }
     $scope.getStatusIcon = (referral) => {
       switch(referral.status) {
         case "Pending":
