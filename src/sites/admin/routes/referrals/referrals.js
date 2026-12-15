@@ -7,7 +7,7 @@ angular.module('vs-admin')
     $scope.totalCount = 0;
     $scope.page = 1;
     $scope.limit = 30;
-    $scope.referrals = $scope.list('main:referrals', !$scope.isAdmin ? null : {where:{user:{_id:$scope.auth.getUser()._id}}}, (referrals) => {
+    $scope.referrals = $scope.list('main:referrals', $scope.isAdmin ? null : {where:{user:{_id:$scope.auth.getUser()._id}}}, (referrals) => {
       $scope.totalValue = 0;
       $scope.totalCount = 0;
       const userId = $scope.auth.getUser()._id;
