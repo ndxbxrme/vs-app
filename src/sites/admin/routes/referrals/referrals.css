@@ -92,10 +92,16 @@
         font-size: 2em;
       }
       .accepted {
-        color:forestgreen;
+        color:#22498b;
       }
       .rejected {
         color: red;
+      }
+      .payable {
+        color: var(--vs-orange);
+      }
+      .paid {
+        color:forestgreen;
       }
       .referrals-list-arrow, .referrals-list-type-icon, .referrals-list-user {
         width: 1%;

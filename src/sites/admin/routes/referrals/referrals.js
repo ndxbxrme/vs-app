@@ -26,6 +26,8 @@ angular.module('vs-admin')
           return "fa-cross rejected";
         case "Accepted":
           return "fa-check accepted";
+        case "Payable":
+          return "fa-wallet payable";
         case "Paid":
           return "fa-coins accepted";
       }
@@ -76,6 +78,13 @@ angular.module('vs-admin')
       modalInstance.result.then((referralType) => {
         $scope.referralTypes.save(referralType);
       }).catch(() => {});
+    }
+    $scope.deleteReferralType = ($event, referralType) => {
+      $event.preventDefault();
+      $event.stopPropagation();
+      if(confirm("Are you sure you want to delete this referral type?")) {
+        $scope.referralTypes.delete(referralType);
+      }
     }
     //$scope.openReferralModal();
   })
