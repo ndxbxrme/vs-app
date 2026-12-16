@@ -11,8 +11,23 @@ const progressionLayout = require('../../services/progression-layout');
         scope.progressionGroups = progressionLayout.groups;
         scope.progressionColumns = progressionLayout.columns;
         scope.progressionRows = [];
+        scope.completedMoveInSummaries = [];
+        scope.completedMoveInTotal = 0;
         scope.consultants = scope.list('main:users', {
-          pageSize: 20
+          pageSize: 1000
+        }, function(users) {
+          users.items = users.items.filter(function(user) {
+            var legacyRole = user.local && user.local.sites && user.local.sites.lettings;
+            var siteRole = user.siteRoles && user.siteRoles.find(function(role) {
+              return role.siteId === 'lettings';
+            });
+            return user.displayName && ((siteRole && siteRole.role !== 'no access') || (legacyRole && legacyRole.role !== 'no access'));
+          }).sort(function(a, b) {
+            return a.displayName.localeCompare(b.displayName);
+          });
+          if(scope.rebuildCompletedMoveIns) {
+            scope.rebuildCompletedMoveIns();
+          }
         });
         scope.getConsultant = function(consultantId) {
           if (!consultantId) {
@@ -33,6 +48,70 @@ const progressionLayout = require('../../services/progression-layout');
         scope.matchesProgressionSearch = function(row) {
           return row.search.indexOf((scope.progressionSearch || '').trim().toLowerCase()) !== -1;
         };
+        const getMoveInCompletionTime = function(property) {
+          const reference = scope.progressionLayout && scope.progressionLayout.columns && scope.progressionLayout.columns['move-complete'];
+          const progression = reference && (property.progressions || []).find(function(item) {
+            return item._id === reference.progressionId;
+          });
+          const milestone = progression && (progression.milestones || []).reduce(function(all, branch) {
+            return all.concat(branch || []);
+          }, []).find(function(item) {
+            return item._id === reference.milestoneId;
+          });
+          if(!milestone || !milestone.completed) {
+            return null;
+          }
+          const completedTime = new Date(milestone.completedTime || milestone.userCompletedTime || milestone.estCompletedTime).valueOf();
+          return Number.isFinite(completedTime) ? completedTime : null;
+        };
+        scope.completedMoveIns = function(month, consultantId) {
+          return (scope.completedMoveInProperties && scope.completedMoveInProperties.items || []).filter(function(property) {
+            if(property.override && property.override.deleted) {
+              return false;
+            }
+            const completedTime = getMoveInCompletionTime(property);
+            return completedTime !== null && month.start <= completedTime && completedTime <= month.end &&
+              (!consultantId || property.consultant === consultantId);
+          });
+        };
+        scope.rebuildCompletedMoveIns = function() {
+          scope.completedMoveInSummaries = (scope.consultants.items || []).map(function(consultant) {
+            const monthly = (scope.months || []).map(function(month) {
+              return {
+                month,
+                count: scope.completedMoveIns(month, consultant._id).length
+              };
+            });
+            return {
+              consultant,
+              monthly,
+              total: monthly.reduce(function(total, item) {
+                return total + item.count;
+              }, 0)
+            };
+          }).filter(function(item) {
+            return item.total > 0;
+          });
+          scope.completedMoveInTotal = scope.completedMoveInSummaries.reduce(function(total, item) {
+            return total + item.total;
+          }, 0);
+        };
+        scope.showCompletedMoveIns = function(month, consultantId, consultantName) {
+          const rows = scope.completedMoveIns(month, consultantId);
+          if(!rows.length) {
+            return;
+          }
+          return scope.modal({
+            template: require('../../modals/dashboard-properties/dashboard-properties.html').default,
+            controller: 'lettingsDashboardPropertiesCtrl',
+            data: {
+              di: {
+                name: (consultantName ? consultantName + ' - ' : '') + 'Completed Move Ins - ' + month.name
+              },
+              list: rows
+            }
+          });
+        };
         const rebuildProgressionRows = function() {
           const layouts = (scope.dashboard && scope.dashboard.items || []).filter(item => item.type === progressionLayout.layoutType);
           scope.progressionLayout = layouts.length === 1 ? layouts[0] : null;
@@ -51,6 +130,7 @@ const progressionLayout = require('../../services/progression-layout');
             }, []) : [];
           scope.progressionMissingData = scope.progressionRows.some(row => row.missing);
           refreshCaseState();
+          scope.rebuildCompletedMoveIns();
         };
         scope.progressionProperties = scope.list({route: `${env.PROPERTY_URL}/search`}, {
           where: {RoleStatus: 'OfferAccepted', RoleType: 'Letting', IncludeStc: true},
@@ -74,6 +154,15 @@ const progressionLayout = require('../../services/progression-layout');
           });
           rebuildProgressionRows();
         });
+        scope.completedMoveInProperties = scope.list('lettings:properties', {
+          where: {
+            consultant: {
+              $nn: true
+            }
+          },
+          page: 1,
+          pageSize: 50
+        }, scope.rebuildCompletedMoveIns);
         scope.properties = scope.list('lettings:properties', {
           where: {
             Status: 'OfferAccepted'
@@ -325,6 +414,7 @@ const progressionLayout = require('../../services/progression-layout');
           month.end = bmonth.valueOf() - 1;
           scope.months.push(month);
         }
+        scope.rebuildCompletedMoveIns();
         return scope.allmonths.end = bmonth.valueOf();
       }
     }

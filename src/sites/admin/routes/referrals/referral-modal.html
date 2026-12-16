@@ -1,7 +1,7 @@
 <div class="modal referral-modal large">
   <div class="modal-header">
     <div class="referral-modal-header">
-        <i class="fa-regular fa-user"></i>
+        <i class="fa-regular fa-duotone fa-user"></i>
         <div class="referral-modal-header-text">
             <h1>Add a Referral</h1>
             <p>Enter the client details and choose a referral source.</p>
@@ -10,20 +10,20 @@
     <a ng-click="cancel()" class="close-reveal-modal">&times;</a>
   </div>
   <div class="container-xl">
-    <div class="referrals-type-buttons">
-      <div class="referrals-button-grid">
-        <button class="referrals-type" ng-repeat="referralType in referralTypes.items" ng-class="{selected:referralType._id===selectedReferralType._id}" ng-click="selectReferralType(referralType)">
-          <div class="referrals-type-button-header">
-            <i class="fa-regular {{referralType.icon}}"></i>
-            <h2>{{referralType.value | currency : "£" : 2}}</h2>
+    <div class="referral-modal-types">
+      <p class="referral-modal-types-label">Choose a referral type</p>
+      <div class="referral-modal-type-grid">
+        <button type="button" class="referral-modal-type" ng-repeat="referralType in referralTypes.items" ng-class="{selected:referralType._id===selectedReferralType._id}" ng-click="selectReferralType(referralType)" ng-attr-aria-pressed="{{referralType._id===selectedReferralType._id}}">
+          <span class="referral-modal-type-icon"><i class="fa-regular {{referralType.icon}}" aria-hidden="true"></i></span>
+          <div class="referral-modal-type-copy">
+            <h2>{{referralType.name}}</h2>
+            <p>{{referralType.description}}</p>
           </div>
-          <div class="referrals-type-button-content">
-            <div class="referrals-type-button-text">
-              <h2>{{referralType.name}}</h2>
-              <p>{{referralType.description}}</p>
-            </div>
-            <i class="fa-regular fa-plus"></i>
+          <div class="referral-modal-type-value">
+            <span>Commission</span>
+            <strong>{{referralType.value | currency : "£" : 2}}</strong>
           </div>
+          <span class="referral-modal-type-selected"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
         </button>
       </div>
     </div>

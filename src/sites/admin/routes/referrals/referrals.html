@@ -5,88 +5,134 @@
         <i class="fa-regular fa-handshake"></i>
         <div class="referrals-title-text">
           <h1>Referral Hub</h1>
-          <p>Refer clients to our trusted partners and earn rewards for every <strong>qualifying referral</strong>,</p>
+          <p>Refer clients to our trusted partners and earn rewards for every <strong>qualifying referral</strong>.</p>
         </div>
       </div>
-      <div>
-        <div class="referrals-totals">
-          <div class="referrals-total">
-            <i class="fa-regular fa-coins"></i>
-            <div class="referrals-total-text">
-              <p>Total earned</p>
-              <h1>{{totalValue|currency:'£' }}</h1>
-            </div>
-          </div>
-          <div class="referrals-count">
-            <i class="fa-regular fa-users"></i>
-            <div class="referrals-count-text">
-              <p>My referrals</p>
-              <h1>{{totalCount}}</h1>
-            </div>
-          </div>
+    </div>
+    <h2>{{isSuperAdmin ? 'Total referrals' : 'My referrals'}}</h2>
+    <div class="referrals-totals">
+      <div class="referrals-summary-card sent">
+        <span class="referrals-summary-icon"><i class="fa-light fa-paper-plane" aria-hidden="true"></i></span>
+        <div>
+          <p>Referrals sent</p>
+          <strong>{{referralSummary.sent}}</strong>
+        </div>
+      </div>
+      <div class="referrals-summary-card approved">
+        <span class="referrals-summary-icon"><i class="fa-light fa-circle-check" aria-hidden="true"></i></span>
+        <div>
+          <p>Approved referrals</p>
+          <strong>{{referralSummary.approved}}</strong>
+        </div>
+      </div>
+      <div class="referrals-summary-card potential">
+        <span class="referrals-summary-icon"><i class="fa-light fa-coins" aria-hidden="true"></i></span>
+        <div>
+          <p>{{isSuperAdmin ? 'Potential Staff Earnings' : 'Potential earnings'}}</p>
+          <strong>{{referralSummary.potential | currency:'£'}}</strong>
+        </div>
+      </div>
+      <div class="referrals-summary-card due">
+        <span class="referrals-summary-icon"><i class="fa-light fa-wallet" aria-hidden="true"></i></span>
+        <div>
+          <p>{{isSuperAdmin ? 'Staff Rewards Due' : 'Rewards due'}}</p>
+          <strong>{{referralSummary.due | currency:'£'}}</strong>
+        </div>
+      </div>
+      <div class="referrals-summary-card paid">
+        <span class="referrals-summary-icon"><i class="fa-light fa-coins" aria-hidden="true"></i></span>
+        <div>
+          <p>{{isSuperAdmin ? 'Staff Rewards Paid' : 'Rewards paid'}}</p>
+          <strong>{{referralSummary.paid | currency:'£'}}</strong>
         </div>
       </div>
     </div>
     <div class="referrals-type-buttons">
       <div class="referrals-type-header">
         <h2>Make a referral</h2>
-        <button class="button" ng-click="updateReferralType($event)" ng-if="isAdmin">Add referral type</button>
+        <button class="button" ng-click="updateReferralType($event)" ng-if="isAdmin">Add referral type <i class="fa-light fa-plus" aria-hidden="true"></i></button>
       </div>
       <div class="referrals-button-grid">
-        <button class="referrals-type" ng-repeat="referralType in referralTypes.items" ng-click="openReferralModal(referralType)">
-          <div class="referrals-type-button-header">
-            <i class="fa-regular {{referralType.icon}}"></i>
-            <h2>{{referralType.value | currency : "£" : 2}}</h2>
-          </div>
-          <div class="referrals-type-button-content">
-            <div class="referrals-type-button-text">
-              <h2>{{referralType.name}}</h2>
-              <p>{{referralType.description}}</p>
+        <article class="referrals-type-card" ng-class="{'menu-open': openReferralTypeMenuId === referralType._id}" ng-repeat="referralType in referralTypes.items track by referralType._id">
+          <button type="button" class="referrals-type-main" ng-click="openReferralModal(referralType)">
+            <div class="referrals-type-button-header">
+              <span class="referrals-type-icon"><i class="fa-light {{referralType.icon}}" aria-hidden="true"></i></span>
+              <div class="referrals-type-commission" ng-class="{'not-admin': !isAdmin}">
+                <span>Commission</span>
+                <strong>{{referralType.value | currency : "£" : 2}}</strong>
+              </div>
             </div>
-            <i class="fa-regular fa-plus"></i>
+            <div class="referrals-type-button-content">
+              <div class="referrals-type-button-text">
+                <h2>{{referralType.name}}</h2>
+                <p>{{referralType.description}}</p>
+              </div>
+              <i class="fa-light fa-arrow-right" aria-hidden="true"></i>
+            </div>
+          </button>
+          <div class="referrals-type-more-actions" ng-if="isAdmin">
+            <button type="button" class="referrals-type-menu-trigger" ng-click="toggleReferralTypeMenu(referralType, $event)">
+              <i class="fa-solid fa-ellipsis" aria-hidden="true"></i>
+            </button>
+            <div class="referrals-type-action-menu" ng-if="openReferralTypeMenuId === referralType._id">
+              <button type="button" ng-click="updateReferralType($event, referralType)">
+                Update <i class="fa-light fa-pencil" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="delete" ng-click="deleteReferralType($event, referralType)">
+                Delete <i class="fa-light fa-trash" aria-hidden="true"></i>
+              </button>
+            </div>
           </div>
-          <div class="referrals-type-button-oprions" id="referrals-type-button-oprions-{{$index}}" ng-if="auth.checkRoles(['superadmin', 'admin'])">
-            <a class="button" ng-click="updateReferralType($event, referralType)">Update</a>
-            <a class="button error" ng-click="deleteReferralType($event, referralType)">Delete</a>
-          </div>
-        </button>
+        </article>
       </div>
     </div>
     <div class="referrals-list">
       <div class="referrals-list-header">
         <h2>My recent referrals</h2>
         <div class="referrals-list-filters">
-          <button ng-click="toggleViewMode($event)">{{viewMode==='list' ? 'Show Payable' : 'Show Referrals'}}</button>
-          <select ng-model="statusFilter" ng-show="viewMode==='list'">
-            <option value="">All referrals</option>
-            <option value="Pending">Pending</option>
-            <option value="Rejected">Rejected</option>
-            <option value="Accepted">Accepted</option>
-            <option value="Payable">Payable</option>
-            <option value="Paid">Paid</option>
-          </select>
+          <label class="referrals-search" ng-show="viewMode==='list'">
+            <i class="fa-light fa-magnifying-glass" aria-hidden="true"></i>
+            <input type="search" ng-model="referralSearch" ng-change="page=1" placeholder="Search referrals..." aria-label="Search referrals">
+          </label>
+          <!-- <button ng-click="toggleViewMode($event)">{{viewMode==='list' ? 'Show Payable' : 'Show Referrals'}}</button> -->
+          <div class="referrals-status-dropdown filter-dropdown" ng-class="{'menu-open': statusFilterMenuOpen}" ng-show="viewMode==='list'">
+            <button type="button" class="referrals-status-trigger status-{{statusFilterOption.value | lowercase}}" ng-click="toggleStatusFilterMenu($event)">
+              <span><i class="fa-regular {{statusFilterOption.icon}}" aria-hidden="true"></i>{{statusFilterOption.label}}</span>
+              <i class="fa-light" ng-class="statusFilterMenuOpen ? 'fa-chevron-up' : 'fa-chevron-down'" aria-hidden="true"></i>
+            </button>
+            <div class="referrals-status-menu" ng-if="statusFilterMenuOpen">
+              <button type="button" class="status-all" ng-class="{selected: !statusFilterOption.value}" ng-click="selectStatusFilter({value: '', label: 'All referrals', icon: 'fa-layer-group'}, $event)">
+                <span><i class="fa-regular fa-layer-group" aria-hidden="true"></i>All referrals</span>
+                <i class="fa-light fa-check" ng-if="!statusFilterOption.value" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="status-{{status.value | lowercase}}" ng-repeat="status in referralStatusOptions" ng-class="{selected: statusFilterOption.value === status.value}" ng-click="selectStatusFilter(status, $event)">
+                <span><i class="fa-regular {{status.icon}}" aria-hidden="true"></i>{{status.label}}</span>
+                <i class="fa-light fa-check" ng-if="statusFilterOption.value === status.value" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
       <table ng-show="viewMode==='list'">
         <thead ng-show="filterData.length">
           <th></th>
-          <th></th>
           <th>Client</th>
+          <th></th>
           <th>Type</th>
           <th>Reward</th>
           <th>Status</th>
+          <th>Date</th>
         </thead>
-        <tr ng-repeat="referral in filterData=(referrals.items | filter:statusFilter | limitTo:limit:limit*(page-1))">
+        <tr ng-class="{'status-menu-open': openReferralStatusMenuId === referral._id}" ng-repeat="referral in (filterData=(referrals.items | filter:referralSearch | filter:statusFilter)) | limitTo:limit:limit*(page-1)">
           <td class="referrals-list-user">
-            <img gravatar-src="'{{referral.user.local.email}}'" title="{{referral.user.displayName}}" gravatar-size="32" class="user-avatar" />
-          </td>
-          <td class="referrals-list-type-icon">
-            <i class="fa-regular {{referral.type.icon}}"></i>
+            <img gravatar-src="'{{referral.user.local.email}}'" title="{{referral.user.displayName}}" gravatar-size="40" class="user-avatar" />
           </td>
           <td class="referrals-list-client">
             <h4>{{referral.client}}</h4>
             <p>{{referral.address}}</p>
-            <p>{{referral.date|date:'dd/MM/yyyy'}}</p>
+          </td>
+          <td class="referrals-list-type-icon">
+            <i class="fa-light {{referral.type.icon}}"></i>
           </td>
           <td class="referrals-list-type">
             <h4>{{referral.type.name}}</h4>
@@ -95,17 +141,27 @@
           <td class="referrals-list-value">
             <h2>{{referral.type.value|currency:'£'}}</h2>
           </td>
-          <td ng-if="isAdmin" title="referral.statusDate | date:'dd/MM/yyyy'">
-            <select ng-model="referral.status" ng-change="updateStatus(referral)">
-              <option value="Pending">Pending</option>
-              <option value="Rejected">Rejected</option>
-              <option value="Accepted">Accepted</option>
-              <option value="Payable">Payable</option>
-              <option value="Paid">Paid</option>
-            </select>
+          <td class="referrals-list-status" ng-if="isAdmin" title="{{referral.statusDate | date:'dd/MM/yyyy'}}">
+            <div class="referrals-status-dropdown row-dropdown" ng-class="{'menu-open': openReferralStatusMenuId === referral._id}">
+              <button type="button" class="referrals-status-trigger status-{{referral.status | lowercase}}" ng-click="toggleReferralStatusMenu(referral, $event)">
+                <span><i class="fa-regular {{getStatusIcon(referral)}}" aria-hidden="true"></i>{{referral.status}}</span>
+                <i class="fa-light" ng-class="openReferralStatusMenuId === referral._id ? 'fa-chevron-up' : 'fa-chevron-down'" aria-hidden="true"></i>
+              </button>
+              <div class="referrals-status-menu" ng-if="openReferralStatusMenuId === referral._id">
+                <button type="button" class="status-{{status.value | lowercase}}" ng-repeat="status in referralStatusOptions" ng-class="{selected: referral.status === status.value}" ng-click="selectReferralStatus(referral, status, $event)">
+                  <span><i class="fa-regular {{status.icon}}" aria-hidden="true"></i>{{status.label}}</span>
+                  <i class="fa-light fa-check" ng-if="referral.status === status.value" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
           </td>
           <td ng-if="!isAdmin" title="referral.statusDate | date:'dd/MM/yyyy'">
-            <i class="fa-regular {{getStatusIcon(referral)}}"></i>&nbsp{{referral.status}}
+            <span class="referrals-status referrals-status-{{referral.status | lowercase}}">
+              <i class="fa-regular {{getStatusIcon(referral)}}"></i>{{referral.status}}
+            </span>
+          </td>
+          <td class="referrals-list-date">
+            <p>{{referral.date|date:'dd/MM/yyyy'}}</p>
           </td>
         </tr>
       </table>
@@ -139,5 +195,63 @@
         <h3>Nothing to show</h3>
       </div>
     </div>
+    <aside class="referrals-status-guide">
+      <div class="referrals-status-guide-heading">
+        <span class="referrals-status-guide-icon"><i class="fa-light fa-circle-info" aria-hidden="true"></i></span>
+        <div>
+          <h2 id="referrals-status-guide-title">Referral status guide</h2>
+          <p>Follow each referral from submission through to payment.</p>
+        </div>
+      </div>
+      <div class="referrals-status-guide-items">
+        <div class="referrals-status-guide-item">
+          <span class="referrals-guide-badge pending"><i class="fa-regular fa-clock" aria-hidden="true"></i>Pending</span>
+          <p>New referral, awaiting approval.</p>
+        </div>
+        <div class="referrals-status-guide-item">
+          <span class="referrals-guide-badge accepted"><i class="fa-regular fa-check" aria-hidden="true"></i>Accepted</span>
+          <p>Client instructed, counts towards approved and potential earnings.</p>
+        </div>
+        <div class="referrals-status-guide-item">
+          <span class="referrals-guide-badge payable"><i class="fa-regular fa-wallet" aria-hidden="true"></i>Payable</span>
+          <p>Service completed, reward now due.</p>
+        </div>
+        <div class="referrals-status-guide-item">
+          <span class="referrals-guide-badge paid"><i class="fa-regular fa-coins" aria-hidden="true"></i>Paid</span>
+          <p>Reward paid to you.</p>
+        </div>
+        <div class="referrals-status-guide-item">
+          <span class="referrals-guide-badge rejected"><i class="fa-regular fa-circle-xmark" aria-hidden="true"></i>Rejected</span>
+          <p>Not eligible, not included in totals.</p>
+        </div>
+      </div>
+    </aside>
+    <section class="referrals-payable-overview" ng-if="isSuperAdmin">
+      <div class="referrals-payable-heading">
+        <div class="referrals-payable-heading-copy">
+          <span class="referrals-payable-heading-icon"><i class="fa-light fa-wallet" aria-hidden="true"></i></span>
+          <div>
+            <h2 id="referrals-payable-overview-title">Rewards payable</h2>
+            <p>Current rewards due to each consultant.</p>
+          </div>
+        </div>
+        <div class="referrals-payable-heading-total">
+          <span>{{payableOverview.count}} referral{{payableOverview.count !== 1 ? 's' : ''}}</span>
+          <strong>{{payableOverview.value | currency:'£'}}</strong>
+        </div>
+      </div>
+      <div class="referrals-payable-consultants" ng-show="payableList.length">
+        <div class="referrals-payable-consultant" ng-repeat="payable in payableList track by payable.userId">
+          <img gravatar-src="'{{payable.userEmail}}'" title="{{payable.userName}}" gravatar-size="48" class="user-avatar" />
+          <h3>{{payable.userName}}</h3>
+          <span>{{payable.count}} referral{{payable.count !== 1 ? 's' : ''}}</span>
+          <strong>{{payable.value | currency:'£'}}</strong>
+        </div>
+      </div>
+      <div class="referrals-payable-empty" ng-show="!payableList.length">
+        <i class="fa-light fa-circle-check" aria-hidden="true"></i>
+        <span>No consultant rewards are currently payable.</span>
+      </div>
+    </section>
   </div>
 </div>
