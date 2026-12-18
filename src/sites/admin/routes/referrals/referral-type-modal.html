@@ -3,7 +3,7 @@
         <div class="referral-modal-header">
             <i class="fa-regular fa-duotone {{referralType && referralType.icon ? referralType.icon : 'fa-user'}}"></i>
             <div class="referral-modal-header-text">
-                <h1>{{referralType ? 'Update' : 'Add a'}} Referral Type</h1>
+                <h1>{{referralType._id ? 'Update' : 'Add a'}} Referral Type</h1>
                 <p>Enter the referral type details.</p>
             </div>
         </div>
@@ -26,6 +26,10 @@
         <div class="form-item">
             <label>value</label>
             <input type="text" name="value" ng-model="referralType.value" required />
+        </div>
+        <div class="form-item">
+            <label>Email</label>
+            <input type="email" name="email" ng-model="referralType.email" required />
         </div>
         <div class="form-controls">
             <button type="button" class="button cancel" ng-click="cancel()">Cancel</button>

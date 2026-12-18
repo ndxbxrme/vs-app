@@ -30,7 +30,9 @@ angular.module('vs-admin')
       value: 0
     };
     $scope.viewMode = 'list';
-
+    const sendReferralEmail = async (referral) => {
+      await $http.post($http.sites.main.url + '/api/send-referral-email', referral);
+    }
     const calculateReferralTotals = (referrals) => {
       const summary = {
         sent: 0,
@@ -100,6 +102,7 @@ angular.module('vs-admin')
         if(referral.user._id===payable.userId && referral.status==='Payable') {
           referral.status = 'Paid';
           $scope.referrals.save(referral);
+          sendReferralEmail(referral);
         }
       });
       calculateReferralTotals($scope.referrals);
@@ -145,6 +148,7 @@ angular.module('vs-admin')
       if(referral.status !== status.value) {
         referral.status = status.value;
         $scope.updateStatus(referral);
+        sendReferralEmail(referral);
       }
     }
     $scope.toggleReferralTypeMenu = (referralType, $event) => {
