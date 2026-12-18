@@ -29,6 +29,31 @@ angular.module('vs-app')
       scope.cancel = function() {
         return $state.go('main_setup');
       };
+      scope.defaultData = {
+        referral: {
+            "client": "Hester George TEST",
+            "phone": "0739000000",
+            "address": "16 Norton Road- TEST",
+            "email": "test@vitalspace.co.uk",
+            "type": {
+                "name": "Vendors",
+                "description": "Applicants looking to sell",
+                "icon": "fa-house",
+                "value": 25,
+                "_id": "6b1ec243e8cb92003727a41c"
+            },
+            "user": {
+                "_id": "6612aa58541c03003768a938",
+                "displayName": "Hester George",
+                "local": {
+                    "email": "test@vitalspace.co.uk"
+                }
+            },
+            "status": "Pending",
+            "date": 1797524195055,
+            "_id": "6b240ae3e8cb92003727a460"
+        }
+      }
     }
   }
 })

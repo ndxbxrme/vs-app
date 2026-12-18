@@ -13,7 +13,7 @@ module.exports = (ndx) => {
     return false;
   }
   ndx.app.post('/api/send-referral-email', ndx.authenticate(), async (req, res, next) => {
-    if(req.body.type && req.body.status) {
+    if(req.body.type  && req.body.type.email && req.body.status) {
         await sendReferralEmail('Referral' + req.body.status, req.body.type.email.trim(), req.body); 
         return res.end('ok');
     }
