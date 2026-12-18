@@ -87,14 +87,15 @@
                 <a class="d-lg-none" ui-sref="admin_dashboard" ng-class="{selected:state('admin_dashboard')}">Overview</a>
                 <a ui-sref="admin_referrals" ng-class="{selected:state('admin_referrals')}">Referrals</a>
                 <a ui-sref="admin_payments" ng-class="{selected:state('admin_payments')}">Payments</a>
+                <a ui-sref="agency_marketing", ng-class="{selected:state(['agency_marketing'])}" ng-show="auth.isAuthorized('agency_marketing')">Property Marketing</a>
                 <a ui-sref="admin_boards", ng-class="{selected:state('admin_boards')}" ng-show="auth.isAuthorized('admin_boards')">Boards Management</a>
+                <a ui-sref="admin_windows", ng-class="{selected:state('admin_windows')}" ng-show="auth.isAuthorized('admin_windows')">Windows</a>
                 <a ui-sref="admin_epc", ng-class="{selected:state(['admin_epc'])}" ng-show="auth.isAuthorized('admin_epc')">EPC Management</a>
                 <a ui-sref="admin_misdescriptions", ng-class="{selected:state(['admin_misdescriptions'])}" ng-show="auth.isAuthorized('admin_misdescriptions')">Misdescriptions</a>
-                <a ui-sref="agency_marketing", ng-class="{selected:state(['agency_marketing'])}" ng-show="auth.isAuthorized('agency_marketing')">Property Marketing</a>
                 <a ui-sref="sms_dashboard", ng-class="{selected:state(['sms_dashboard'])}" ng-show="auth.isAuthorized('sms_dashboard')">SMS</a>
                 <!-- Probably needs something different for the ngShow -->
                 <a ui-sref="sms_templates", ng-class="{selected:state(['sms_templates'])}" ng-show="auth.isAuthorized('sms_dashboard')">SMS Templates</a>
-                <a ui-sref="admin_windows", ng-class="{selected:state('admin_windows')}" ng-show="auth.isAuthorized('admin_windows')">Windows</a>
+                <a ui-sref="main_setup" ng-show="auth.isAuthorized('main_setup')">Setup <i class="fa-light fa-cog"></i></a>
               </pages>
             </site>
 
@@ -108,7 +109,6 @@
             <a ui-sref="dashboard" class="menu-profile"><img gravatar-src="auth.getUser().local.email" /><i class="fa-light fa-duotone fa-light fa-sliders"></i></a>
             <pages>
               <a ui-sref="main_profile" ng-show="auth.isAuthorized('main_profile')">Profile</a>
-              <a ui-sref="main_setup" ng-show="auth.isAuthorized('main_setup')">Setup</a>
               <a ui-sref="main_users" ng-show="auth.isAuthorized('main_users')">Users</a>
               <a href="" ng-click="auth.logOut()">Log out</a>
             </pages>
