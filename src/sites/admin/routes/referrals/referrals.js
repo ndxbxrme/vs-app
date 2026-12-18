@@ -31,7 +31,7 @@ angular.module('vs-admin')
     };
     $scope.viewMode = 'list';
     const sendReferralEmail = async (referral) => {
-      await $http.post($http.sites.main.url + '/api/send-referral-email', referral);
+      $http.post($http.sites["main"].url + `/api/send-referral-email`, referral, $http.sites["main"].config);
     }
     const calculateReferralTotals = (referrals) => {
       const summary = {
