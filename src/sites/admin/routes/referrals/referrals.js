@@ -187,8 +187,9 @@ angular.module('vs-admin')
           }
         }
       });
-      modalInstance.result.then(() => {
+      modalInstance.result.then((referral) => {
         $scope.referrals.refresh();
+        sendReferralEmail(referral);
       }).catch(() => {
       });
     };
