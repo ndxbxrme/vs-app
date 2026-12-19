@@ -107,6 +107,9 @@ angular.module('vs-admin')
       });
       calculateReferralTotals($scope.referrals);
     }
+    $scope.deleteReferral = (referral) => {
+      $scope.referrals.delete(referral);
+    }
     $scope.toggleViewMode = ($event) => {
       $event.preventDefault();
       $event.stopPropagation();
@@ -188,9 +191,9 @@ angular.module('vs-admin')
         }
       });
       modalInstance.result.then((referral) => {
-        $scope.referrals.refresh();
         sendReferralEmail(referral);
-      }).catch(() => {
+      }).catch((r) => {
+        console.log('modal exception', r)
       });
     };
     $scope.updateReferralType = ($event, referralType) => {

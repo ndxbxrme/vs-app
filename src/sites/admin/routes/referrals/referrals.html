@@ -162,6 +162,7 @@
           </td>
           <td class="referrals-list-date">
             <p>{{referral.date|date:'dd/MM/yyyy'}}</p>
+            <button ng-if="auth.getUser()._id==='60a6bdeb81432061fcd42d0c'" ng-click="deleteReferral(referral)">Delete</button>
           </td>
         </tr>
       </table>
